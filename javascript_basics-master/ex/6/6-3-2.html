@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let count = 0;
+        while (count <= 9) {
+            //count 遞增到 5 的時候，跳出迴圈
+            if (count == 5) {
+                break;
+            }
+            console.log(`count = ${count}`);
+            count++; //千萬記得要遞增，不然會變成無限迴圈
+        }
+
+        //i 為 5 的時候略過，直接往下一個 i (即是 6) 繼續執行
+        for (let i = 1; i <= 9; i++) {
+            if (i == 5) {
+                continue;
+            }
+            console.log(`i = ${i}`);
+        }
+
+        //count 為 5 的時候略過，直接往下一個 count (即是 6) 繼續執行
+        count = 0;
+        while (count <= 9) {
+            count++;
+            if (count == 5) {
+                continue;
+            }
+            console.log(`count = ${count}`);
+        }
+        // for 迴圈的表格
+        // | 迴圈開始時的 i | 條件 `i<=9` | `i==5`? → `continue` |   輸出  | 本圈結束後自動 `i++` |
+        // | -------: | :-------: | :------------------: | :---: | :-----------: |
+        // |        1 |     T     |           否          | `i=1` |       2       |
+        // |        2 |     T     |           否          | `i=2` |       3       |
+        // |        3 |     T     |           否          | `i=3` |       4       |
+        // |        4 |     T     |           否          | `i=4` |       5       |
+        // |        5 |     T     |      **是 → 略過**      |  （無）  |       6       |
+        // |        6 |     T     |           否          | `i=6` |       7       |
+        // |        7 |     T     |           否          | `i=7` |       8       |
+        // |        8 |     T     |           否          | `i=8` |       9       |
+        // |        9 |     T     |           否          | `i=9` |       10      |
+        // |       10 |   **F**   |         （不進入）        |  （無）  |      （結束）     |
+        // count印到10的表格
+        // | 迴圈開始時的 count | 條件 `<=9` | 先做 `count++` 後的值 | `==5`? → `continue` |       輸出       | 下一圈開始時的 count |
+        // | -----------: | :------: | ---------------: | :-----------------: | :------------: | ------------: |
+        // |            0 |     T    |                1 |          否          |    `count=1`   |             1 |
+        // |            1 |     T    |                2 |          否          |    `count=2`   |             2 |
+        // |            2 |     T    |                3 |          否          |    `count=3`   |             3 |
+        // |            3 |     T    |                4 |          否          |    `count=4`   |             4 |
+        // |            4 |     T    |                5 |      **是 → 略過**     |       （無）      |             5 |
+        // |            5 |     T    |                6 |          否          |    `count=6`   |             6 |
+        // |            6 |     T    |                7 |          否          |    `count=7`   |             7 |
+        // |            7 |     T    |                8 |          否          |    `count=8`   |             8 |
+        // |            8 |     T    |                9 |          否          |    `count=9`   |             9 |
+        // |            9 |     T    |           **10** |          否          | **`count=10`** |            10 |
+        // |           10 |   **F**  |            （不進入） |                     |      （結束）      |               |
+
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 宣告一個陣列變數 arr，內含兩個字串元素 "Alex" 與 "Bill"
+        let arr = ["Alex", "Bill"];
+
+        // 使用 indexOf 檢查 "Bill" 是否存在於陣列 arr 中
+        // 說明：indexOf 找到時回傳該元素的索引(>=0)，找不到回傳 -1
+        //*** 這裡indexof(0) 要設定大於-1才會回傳true
+        //否則回傳false
+        //indexof(1),大於1都是回傳true 
+        if (arr.indexOf("Bill") > -1) {     // 若回傳值大於 -1，表示有找到
+            alert(`有找到 Bill`);           // 彈出提示：有找到
+        } else {                             // 否則（回傳 -1）
+            alert(`沒找到 Bill ...`);       // 彈出提示：沒找到
+        }
+
+        // 宣告一個字串變數 str，內容為「人生好難」
+        let str = "人生好難";
+
+        // 使用 indexOf 檢查子字串「好」是否存在於字串 str 中
+        // 字串的 indexOf 規則同上：找到回傳起始索引，找不到回傳 -1
+        if (str.indexOf("好") > -1) {        // 例如 "人生好難" 中「好」的索引為 2
+            alert(`有找到「好」`);          // 有找到就提示
+        } else {
+            alert(`沒找到「好」 ...`);      // 沒找到就提示
+        }
+
+        // ===== 補充：更直觀的作法（ES6+）— includes，回傳布林值 true/false =====
+        // if (arr.includes("Bill")) { alert("有找到 Bill"); }
+        // if (str.includes("好"))   { alert("有找到「好」"); }
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

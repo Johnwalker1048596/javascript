@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 一顆按鈕：id="btn"，寬 200px；高度這裡寫成 100x 是「打字錯誤」，應該是 100px -->
+    <button id="btn" style="width: 200px; height: 100px;">按下後改變文字</button>
+    <hr>
+    <!-- 一個方框 div，150x100，有 1px 邊框 -->
+    <div style="width: 150px; height: 100px; border: 1px solid;">請用滑鼠移過此元素</div>
+    <hr>
+    <!-- 一張圖片，class="puppy"，初始圖片來源為一張小狗圖 -->
+    <img class="puppy" src="https://i.pinimg.com/600x315/8d/4c/82/8d4c82be4f898f25a465919698566b57.jpg" />
+
+    <script>
+        // 對按鈕（button#btn）註冊「click」事件監聽器
+        document.querySelector('button#btn').addEventListener('click', function (event) {
+            /**
+             * event.target：觸發事件的實際元素（這裡就是 <button id="btn">）
+             * 在「addEventListener + 一般函式」情況下，this 也會指向監聽的元素
+             * 但若改用「箭頭函式」，this 不是元素而是外層詞法作用域，要改用 event.target
+             */
+
+            // 修改按鈕文字為「已改變」
+            event.target.innerText = '已改變';
+        });
+
+        // 取得頁面上的第一個 <div> 元素，準備註冊滑鼠事件
+        let div = document.querySelector('div');
+
+        // 在 div 上註冊 mousemove：滑鼠在元素內移動時會「持續」觸發
+        div.addEventListener('mousemove', function (event) {
+            // 把 div 背景色改成 #33ffff（青綠）
+            this.style.backgroundColor = '#33ffff';
+        });
+
+        // 在 div 上註冊 mouseout：滑鼠離開元素（或進入其子元素）時觸發
+        div.addEventListener('mouseout', function (event) {
+            // 把 div 背景色改成 #ff0000（紅色）
+            this.style.backgroundColor = '#ff0000';
+        });
+
+        // 對圖片（img.puppy）註冊 mousemove：滑鼠在圖片上移動時觸發
+        document.querySelector('img.puppy').addEventListener('mousemove', function (event) {
+            // 變更圖片 src 屬性 → 會把圖片換成另一張狗狗圖
+            // 注意：mousemove 會連續觸發，圖片會被重複設定同一個 src（不會壞，但沒必要）
+            // 若只想在第一次移入時換圖，改用 mouseenter，或先檢查目前 src 再決定是否更換
+            this.setAttribute(
+                "src",
+                "https://ballparkdigest.com/wp-content/uploads/2020/02/New-Trenton-Thunder-bat-dog-300x300.jpg"
+            );
+        });
+    </script>
+</body>
+
+
+</html>

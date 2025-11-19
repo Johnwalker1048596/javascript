@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // --- 範例 1：AND（且）---
+        let a = true;   // 宣告布林變數 a，值為 true（真）
+        let b = false;  // 宣告布林變數 b，值為 false（假）
+
+        // 邏輯 AND：a && b
+        // 規則（真值表）：只有「true && true」結果才是 true，其餘都是 false
+        // 目前 a=true、b=false → true && false → 結果為 false
+        // ※ JS 具有「短路評估」(short-circuit)：
+        //   - 對 &&：若左邊為 false，右邊不再計算，直接回傳左邊（在純布林情況即 false）
+        console.log(a && b); // 輸出 false
+
+        // --- 範例 2：OR（或）---
+        let x = true;    // 宣告布林變數 x，值為 true
+        let y = false;   // 宣告布林變數 y，值為 false
+
+        // 邏輯 OR：x || y
+        // 規則（真值表）：只要有一邊為 true，結果就是 true；兩邊皆 false 才是 false
+        // 目前 x=true、y=false → true || false → 結果為 true
+        // ※ 短路評估：
+        //   - 對 ||：若左邊為 true，右邊不再計算，直接回傳左邊（在純布林情況即 true）
+        console.log(x || y); // 輸出 true
+
+        // --- 範例 3：NOT（非）---
+        let z = true;          // 宣告布林變數 z，值為 true
+        let result = !z;       // 邏輯 NOT：!z 會把 true 取反為 false；把 false 取反為 true
+        // 目前 z=true → !z → false，所以 result= false
+        console.log(result);   // 輸出 false
+
+        // -------- 進階補充（註解）--------
+        // 1) 優先順序：! 的優先級高於 &&，而 && 又高於 ||。
+        //    例：!true || false && true → 等同於 (!true) || (false && true)
+        // 2) 在 JavaScript 中，&& 與 || 回傳的是「運算元之一」，不一定是布林：
+        //    - expr1 && expr2：若 expr1 可轉為假值（falsy），回傳 expr1；否則回傳 expr2
+        //    - expr1 || expr2：若 expr1 可轉為真值（truthy），回傳 expr1；否則回傳 expr2
+        //    常見假值：false、0、NaN、''(空字串)、null、undefined；其餘大多為真值。
+        //    但在本範例中全是布林，直接得到 true/false。
+        // 3) De Morgan 定律（常用邏輯轉換）：
+        //    !(A && B) 等價於 (!A || !B)
+        //    !(A || B) 等價於 (!A && !B)
+        // 4) 避免副作用：由於短路評估，右邊表達式可能不會執行，
+        //    若右側含函式呼叫或賦值，可能造成預期外行為；建議把副作用邏輯寫清楚分開處理。
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

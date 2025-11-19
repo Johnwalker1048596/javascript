@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+<body>
+    <!-- 三個段落 <p>，都帶有相同的 class 方便之後用 CSS/JS 選取 -->
+    <p class="myClass">問世間，</p>
+    <p class="myClass">情是何物，</p>
+    <span style="color: #00ff00">...情是何物...</span>
+    <p class="myClass">直教生死相許。</p>
+
+    <script>
+        // 取得文件中「所有符合 CSS 選擇器 'p'」的元素
+        // querySelectorAll 會回傳一個「靜態 NodeList」（非陣列，但可用索引存取與 forEach）
+        // 與 getElementsByTagName 不同：後者回傳活的 HTMLCollection（DOM 變更會即時反映）
+        let p = document.querySelectorAll('p');
+
+        // 下面展示以「索引」存取 NodeList：p[0], p[1], p[2]
+        // 注意索引從 0 開始（0-based）
+
+        // 取第 1 個 <p>，設定行內樣式 background-color 為紅色 #ff0000
+        // style.xxx 指的是行內樣式（權重通常高於外部樣式表）
+        p[0].style.backgroundColor = '#ff0000';
+
+        // 取第 2 個 <p>，以 innerHTML 直接覆寫其中的 HTML 內容
+        // 這裡插入一段 <span>，並以行內 style 把文字顏色設為 #00ff00（綠色）
+        // ⚠ 安全提醒：innerHTML 會解析字串為 HTML，若內容來自使用者輸入，可能造成 XSS 風險；
+        //   純文字請用 textContent，或確保字串已妥善轉義／過濾
+        p[1].innerHTML = '<span style="color: #00ff00">...情是何物...</span>';
+
+        // 取第 3 個 <p>，設定行高（line-height）
+        // 給字串 '24px'（含單位），等價 CSS：line-height: 24px;
+        p[2].style.lineHeight = '24px';
+
+        // 把第 3 個 <p> 的背景色設為藍色 #0000ff
+        p[2].style.backgroundColor = '#0000ff';
+
+        // 把第 3 個 <p> 的文字顏色設為白色 #ffffff，確保在藍底上可讀性
+        p[2].style.color = '#ffffff';
+    </script>
+</body>
+
+
+
+
+</html>

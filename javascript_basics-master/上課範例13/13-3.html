@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- （你這段少了 <body> 起始標籤，但不影響理解；下面先就原碼逐行解釋） -->
+    <button id="btn" style="width: 100px; height: 50px;">連點兩下: 0</button>
+    <!-- 一顆按鈕：
+     - id="btn" 供 JS 選取
+     - 行內樣式：寬 100px、高 50px
+     - 初始文字顯示「連點兩下: 0」 -->
+
+    <script>
+        // 計數用的變數，記錄目前「雙擊」發生的次數
+        let count = 0;
+
+        // 追蹤目前按鈕寬度（像素），初始 100
+        let width = 100;
+
+        // 追蹤目前按鈕高度（像素），初始 50
+        let height = 50;
+
+        // 取得 id=btn 的按鈕元素，並註冊「dblclick（雙擊）」事件監聽器
+        // 當使用者在短時間內連按兩下按鈕時，下面的回呼函式會被觸發一次
+        document.querySelector('button#btn').addEventListener('dblclick', function () {
+            // 雙擊次數 +1（等同於 count++）
+            count += 1;
+
+            // 每次雙擊讓按鈕「寬度」增加 30px
+            width += 30;
+
+            // 每次雙擊讓按鈕「高度」增加 30px
+            height += 30;
+
+            // 更新按鈕顯示文字為「連點兩下: <次數>」
+            // this 在此為觸發事件的按鈕元素（因為使用的是一般函式而非箭頭函式）
+            this.innerText = '連點兩下: ' + count;
+
+            // 將新的寬度套用到按鈕的行內樣式（需加上 'px' 單位）
+            this.style.width = width + 'px';
+
+            // 將新的高度套用到按鈕的行內樣式（需加上 'px' 單位）
+            this.style.height = height + 'px';
+        });
+    </script>
+</body>
+
+
+</html>

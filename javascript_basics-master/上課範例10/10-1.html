@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 一、建立基本函式（沒有參數、沒有回傳值）
+        function say() {                    // 宣告名為 say 的函式（函式宣告會被提升，可在宣告前後呼叫）
+            console.log('Hello World!');    // 在主控台輸出字串 'Hello World!'
+        }
+
+        // 執行函式
+        say();                              // 呼叫 say()，會在主控台看到 Hello World!
+
+
+
+        // 二、帶有「一個參數」的函式（沒有回傳值）
+        function greet01(name) {             // 宣告函式 greet01，接收一個參數 name
+            console.log('Hello, ' + name);  // 串接字串並輸出，例如 name='Alex' 時輸出 'Hello, Alex'
+        }
+
+        // 執行函式
+        greet01('Alex');                    // 呼叫 greet01，將字串 'Alex' 傳入參數 name
+        // 主控台輸出：Hello, Alex
+
+
+
+        // 三、帶有「多個參數」的函式（沒有回傳值）
+        function greet02(greeting, name) {   // 宣告函式 greet02，接收兩個參數 greeting 與 name
+            console.log(greeting + ', ' + name); // 輸出「問候語, 名字」，例如 'Hi, Alex'
+        }
+
+        // 執行函式
+        greet02('Hi', 'Alex');              // 傳入 greeting='Hi'，name='Alex'
+        // 主控台輸出：Hi, Alex
+
+
+
+        // 四、有「回傳值」的函式（無參數）
+        function getMessage01() {            // 宣告函式 getMessage01，不接收參數
+            return 'Good job!';             // 使用 return 回傳字串；呼叫者可接收與使用這個值
+        }
+
+        // 回傳函式執行結果
+        console.log(getMessage01());      // 先執行 getMessage01() 得到回傳字串，再把字串印到主控台
+        // 輸出：Good job!
+
+
+
+        // 五、帶有參數，且「同時有回傳值」的函式
+        function getMessage02(name) {        // 宣告函式 getMessage02，接收一個參數 name
+            return 'Good job! ' + name;     // 回傳組合後的字串，例如 name='Bill' → 'Good job! Bill'
+        }
+
+        // 回傳函式執行結果
+        console.log(getMessage02('Bill'));// 呼叫並把 'Bill' 傳入，接收回傳字串後輸出到主控台
+        // 輸出：Good job! Bill
+    </script>
+
+
+</head>
+
+<body>
+
+</body>
+
+</html>

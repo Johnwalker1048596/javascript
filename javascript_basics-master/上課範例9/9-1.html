@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 輸出 json 內容（這裡先用字串保存一段 JSON 資料）
+        // 使用反引號 `...`（模板字面值）可寫多行字串，較好閱讀
+        let str = `{
+        "firstName": "Darren",
+        "lastName": "Yang",
+        "gender": "male",
+        "age": 18,
+        "address": {
+            "streetAddress": "台北市復興南路一段390號2樓、3樓",
+            "city": "Taipei"
+        },
+        "phoneNumber": [
+            {
+                "type": "office",
+                "number": "6631-6666"
+            },
+            {
+                "type": "fax",
+                "number": "6631-6598"
+            }
+        ]
+    }`;
+        // 注意：JSON 規範中，鍵名與字串值都必須用雙引號 "..." 包住
+
+        // 將 json 字串轉成 JavaScript 物件
+        // JSON.parse(字串) 會依 JSON 規則解析，成功則回傳等價的 JS 物件/陣列
+        let obj = JSON.parse(str);
+
+        // 讀取 obj 物件屬性 firstName
+        // 這裡用中括號存取法 obj['firstName']，等價於 obj.firstName
+        console.log(obj['firstName']);
+
+        // 讀取巢狀屬性：先取 address 物件，再取其中的 streetAddress
+        // 等價於：console.log(obj.address.streetAddress);
+        console.log(obj['address']['streetAddress']);
+
+        // 使用傳統 for 迴圈 + 索引 i 來逐一讀取 phoneNumber 陣列裡的每個元素
+        // obj["phoneNumber"] 是一個陣列，裡面每個元素都是一個物件（含 type / number）
+        for (let i = 0; i < obj["phoneNumber"].length; i++) {
+            // 印出分隔線，方便在主控台辨識每一筆
+            console.log("==============================");
+            // 取出第 i 個元素（物件）的 type 屬性
+            console.log(obj["phoneNumber"][i]['type']);
+            // 取出第 i 個元素（物件）的 number 屬性
+            console.log(obj["phoneNumber"][i]['number']);
+        }
+        // 這兩個for迴圈的結果是一樣的
+        // 以 for...of 直接「逐一取出陣列中的值」來跑迴圈，寫法更直觀
+        // o 會依序是陣列中的每個物件元素
+        for (let o of obj['phoneNumber']) {
+            // 簡短分隔線
+            console.log('=============');
+            // 讀取該物件的 type 屬性
+            console.log(o['type']);
+            // 讀取該物件的 number 屬性
+            console.log(o['number']);
+        }
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

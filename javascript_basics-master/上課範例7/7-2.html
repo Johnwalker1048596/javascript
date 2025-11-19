@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 建立一個物件 obj，使用物件常值（object literal）語法
+        // 具有四個自有屬性（keys）：fname、lname、age、lineId
+        // 對應的值（values）分別是 'Darren'、'Yang'、null、'telunyang'
+        let obj = {
+            fname: 'Darren',
+            lname: 'Yang',
+            age: null,        // null 也是一個有效的值，表示「刻意設為空」
+            lineId: 'telunyang'
+        };
+
+        // for...in 迴圈：用來「列舉物件的可列舉屬性名稱（鍵名）」。
+        // 每一圈會把一個「屬性名（字串）」賦值給變數 attr。
+        for (let attr in obj) {
+            // console.log(attr, obj[attr]);
+            // 以下的輸出結果
+            // fname Darren
+            // lname Yang
+            // age null
+            // lineId telunyang
+            
+            // 使用樣板字面值（template literal）把變數插入字串
+            // 這裡的 attr 是「鍵名」，例如 'fname'、'lname'、'age'、'lineId'
+            console.log(`The property in object variable is ${attr}`);
+        }
+
+        // 預期在 Console 依序看到：
+        // The property in object variable is fname
+        // The property in object variable is lname
+        // The property in object variable is age
+        // The property in object variable is lineId
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

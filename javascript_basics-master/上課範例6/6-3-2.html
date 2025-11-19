@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // ===== (一) while + break：遇到 5 就整個跳出迴圈 =====
+        let count = 0;                 // 宣告 count，初始值 0
+        while (count <= 9) {           // 只要 count <= 9 就持續迴圈
+            // 當 count 遞增到 5 的時候，跳出迴圈
+            if (count == 5) {            // 檢查目前 count 是否等於 5
+                break;                     // 是 5 就立刻結束整個 while 迴圈
+            }
+            console.log(`count = ${count}`); // 印出目前的 count（會印 0,1,2,3,4）
+            count++;                     // 將 count 加 1（很重要，否則可能無限迴圈）
+        }
+        // 實際輸出：
+        // count = 0
+        // count = 1
+        // count = 2
+        // count = 3
+        // count = 4
+        // 當 count 為 5 時 if 成立 → break → 不再印 5~9
+
+
+        // ===== (二) for + continue：遇到 5 就「跳過當次」，繼續下一個 i =====
+        // i 為 5 的時候略過，直接往下一個 i (即 6) 繼續
+        for (let i = 1; i <= 9; i++) { // i 從 1 跑到 9
+            if (i == 5) {                // 當 i 為 5
+                continue;                  // 略過「本次迴圈剩下的程式」，直接進入下一次 i++
+            }
+            console.log(`i = ${i}`);     // 印出 i，但會跳過 5
+        }
+        // 實際輸出：
+        // i = 1
+        // i = 2
+        // i = 3
+        // i = 4
+        // （5 被略過）
+        // i = 6
+        // i = 7
+        // i = 8
+        // i = 9
+
+
+        // ===== (三) while + continue：先遞增再判斷，遇到 5 略過當次 =====
+        // count 為 5 的時候略過，直接往下一個 count (即 6) 繼續
+        count = 0;                     // 重新把 count 設為 0
+        while (count <= 9) {           // 只要 count <= 9 就持續
+            count++;                     // 先把 count 加 1（注意：這行在前面）
+            if (count == 5) {            // 當加完變 5
+                continue;                  // 略過本次剩下程式（不印 5），回到 while 的條件檢查
+            }
+            console.log(`count = ${count}`); // 印出目前的 count，但 5 被略過
+        }
+        // 這段的實際輸出：
+        // count = 1
+        // count = 2
+        // count = 3
+        // count = 4
+        // （5 被略過）
+        // count = 6
+        // count = 7
+        // count = 8
+        // count = 9
+        // count = 10   ← 最後一次仍會印到 10，因為流程是：
+        //   - 先 count++（9→10）
+        //   - 檢查 if(count == 5) 不成立
+        //   - console.log(10)
+        //   - 之後回到 while 條件檢查，10 <= 9 為 false → 結束
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

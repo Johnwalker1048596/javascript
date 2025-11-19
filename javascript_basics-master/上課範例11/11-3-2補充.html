@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 文字輸入框，id="txt" 方便用 JS 取得並改它的 value -->
+    <input type="text" id="txt" value="">
+    <!-- 按鈕，id="btn_stop" 之後用 addEventListener 綁定點擊事件 -->
+    <button id="btn_stop">結束累加</button>
+
+    <script>
+        // 監聽「整份 HTML 結構（DOM）解析完成」的事件
+        // 確保下面存取元素（#txt、#btn_stop）時，DOM 一定已經存在
+        document.addEventListener('DOMContentLoaded', () => {
+            // 宣告用來累加的變數，初始值 0
+            let count = 0;
+
+            // 取得輸入框節點（#txt），之後要一直改它的 value
+            const txt = document.querySelector('#txt');
+            // 取得按鈕節點（#btn_stop），之後要在它被點擊時停止計時
+            const btn = document.querySelector('#btn_stop');
+
+            // 啟動一個每 1000ms（1 秒）執行一次的計時器
+            // setInterval 會回傳一個識別碼，用來日後清除
+            const instanceId = setInterval(() => {
+                // 每一秒把當前的 count 填進輸入框
+                txt.value = count;
+                // 把 count 加 1（下一秒會顯示新的數字）
+                count += 1;
+            }, 1000);
+
+            // 幫按鈕綁定點擊事件監聽器
+            btn.addEventListener('click', () => {
+                // 按下按鈕就清除上面的計時器，停止之後的重複執行
+                clearInterval(instanceId);
+            });
+        });
+    </script>
+</body>
+
+
+
+</html>

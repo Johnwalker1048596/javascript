@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 初始化一個名為 arr 的陣列，內含四個數字元素
+        // 索引 0:9、1:5、2:2、3:7
+        let arr = [9, 5, 2, 7];
+
+        // 對陣列做排序（會「就地」修改原陣列本身）
+        // Array.prototype.sort(compareFn)
+        // compareFn 需回傳：
+        //   < 0 ：a 應排在 b 前面
+        //   = 0 ：a、b 相對順序不變（視實作而定）
+        //   > 0 ：a 應排在 b 後面
+        arr.sort(function (a, b) {
+            // 以數值大小做「升冪排序」
+            // a - b 為負 → a 比 b 小 → a 在前
+            // a - b 為零 → 視為相等
+            // a - b 為正 → a 比 b 大 → a 在後
+            return a - b;
+        });
+
+        // 將排序後的陣列輸出到主控台
+        // 預期結果：[2, 5, 7, 9]
+        console.log(arr);
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

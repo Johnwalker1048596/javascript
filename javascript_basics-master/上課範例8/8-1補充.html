@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 建立一個陣列 arr，包含四個字串元素
+        // 索引從 0 到 3，依序為 'Alex','Bill','Cook','Darren'
+        let arr = ['Alex', 'Bill', 'Cook', 'Darren'];
+
+        // 下面三行被註解掉了，不會執行：
+        // console.log( arr[0] ); // 若執行：輸出 Alex
+        // console.log( arr[3] ); // 若執行：輸出 Darren
+        // console.log( arr[4] ); // 若執行：輸出 undefined（不是 "Undefined" 字串）
+
+        // 使用 for...of 直接「逐一取出陣列中的每個值」
+        for (let name of arr) {
+            console.log(name);   // 依序印出：Alex、Bill、Cook、Darren（各一行）
+        }
+
+
+        // for...of 取 值。
+
+        // for...in 取 鍵名/索引（字串），通常用在「物件屬性列舉」。
+        // 陣列也能用 for...in，但不建議（會拿到字串索引，且可能包含自訂屬性、順序不保證）。
+
+
+
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

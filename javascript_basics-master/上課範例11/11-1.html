@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 宣告一個 Date 物件，抓「現在」的本地時間（依瀏覽器/系統時區）
+        let date = new Date();
+
+        // 宣告一個字串變數，先給空字串，等等用來把各段時間「接起來」
+        let strTime = '';
+
+        // 下面用「+=」把不同欄位依序接在 strTime 後面
+        // getFullYear() 取西元年（四位數），例如 2025
+        strTime += date.getFullYear();       // -> '2025'
+
+        // getMonth() 取「月份索引」，範圍 0~11（0=一月、11=十二月）
+        // 因此要 +1 才是正常人看的 1~12 月
+        strTime += (date.getMonth() + 1);    // 例如 11 月 → getMonth()=10，+1 後為 11
+
+        // getDate() 取「日期」（一個月中的第幾天），範圍 1~31
+        strTime += date.getDate();           // 例如 5 號 → '5'
+
+        // getHours() 取「小時」（24 小時制），範圍 0~23
+        strTime += date.getHours();          // 例如 下午 9 點 → 21
+
+        // getMinutes() 取「分鐘」，範圍 0~59
+        strTime += date.getMinutes();        // 例如 7 分 → '7'
+
+        // getSeconds() 取「秒」，範圍 0~59
+        strTime += date.getSeconds();        // 例如 3 秒 → '3'
+
+        // 最後輸出結果（會是「純數字黏在一起」的字串，沒有任何分隔或補零）
+        console.log(strTime);
+    </script>
+
+
+</head>
+
+<body>
+
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<!-- ✅ 小提醒：<lable> 拼字錯了，應該是 <label> -->
+<form name="myForm" method="post" action="" onsubmit="return checkForm();">
+    <!-- label 文字：對應下方輸入框（可再加 for/id 提升無障礙） -->
+    <lable>您的姓名：</lable>
+    <!-- name="username" 之後用來在 JS 裡 querySelector 選取 -->
+    <input type="text" name="username" value="" />
+    <br />
+
+    <lable>您的 E-mail：</lable>
+    <!-- 建議改成 type="email" 讓瀏覽器也能做基本檢查 -->
+    <input type="text" name="email" value="" />
+    <br />
+
+    <!-- submit 會觸發 form 的 onsubmit 事件；是否送出取決於 checkForm() 回傳值 -->
+    <input type="submit" id="btn" value="檢查" />
+</form>
+
+<script>
+    /**
+     * onsubmit 事件會呼叫這個函式。
+     * 若回傳 true：允許表單送出
+     * 若回傳 false：阻止表單送出
+     */
+    function checkForm() {
+        /**
+         * 1) 檢查「姓名」欄位
+         *    document.querySelector('input[name="username"]') 取得第一個 name=username 的 <input>
+         *    .value 是輸入框目前的字串內容
+         *    這裡檢查長度是否 < 2（至少 2 個字）
+         */
+        if (document.querySelector('input[name="username"]').value.length < 2) {
+            alert('請填寫正確姓名');
+            return false; // 阻止表單送出
+        }
+
+        /**
+         * 2) 檢查「E-mail」欄位
+         *    呼叫 validateEmail(email)：若回傳 false，代表格式不符
+         *    這裡用 !false → true，使 if 成立，彈出警示並阻止送出
+         */
+        if (!validateEmail(document.querySelector('input[name="email"]').value)) {
+            alert('E-mail 格式不正確');
+            return false; // 阻止表單送出
+        }
+
+        // 若前面都通過，回傳 true 允許送出
+        return true;
+    }
+
+    /**
+     * 驗證 E-mail 的簡易版本：
+     * re.test(email) 會回傳布林值（true/false）
+     *
+     * 注意：
+     * - 這個正則沒有 ^ 和 $ 錨點，所以只要字串「裡面有一段」符合就會通過
+     *   例如 "abc@x.com 亂碼" 也可能被判定為 true
+     * - 嚴謹的 Email 驗證很複雜，實務通常：
+     *   (1) 前端簡單檢查（或用 type="email"）
+     *   (2) 後端再做更嚴格的驗證
+     */
+    function validateEmail(email) {
+        var re = /[a-zA-Z0-9.\-_]+@[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)+/;
+        return re.test(email);
+    }
+</script>
+
+
+</html>

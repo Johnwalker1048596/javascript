@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 開始按鈕；點擊時呼叫全域函式 startCount()；id 用來在 JS 中選取 -->
+    <button onclick="startCount()" id="btn_start">開始累加</button>
+    <!-- 文字輸入框，顯示目前的累加數字 -->
+    <input type="text" id="txt" value="">
+    <!-- 結束按鈕；點擊時呼叫全域函式 stopCount()；id 用來在 JS 中選取 -->
+    <button onclick="stopCount()" id="btn_stop">結束累加</button>
+
+    <script>
+        // 累加用的數值狀態；預設從 0 開始
+        let count = 0;
+
+        // 保存 setInterval 回傳的計時器 ID，之後用 clearInterval 停止
+        let instanceId;
+
+        // 將 count 顯示到輸入框，並把 count + 1 的函式
+        function countNum() {
+            // 取得 id=txt 的 <input> 元素，將其 value 設為目前的 count
+            document.querySelector("input#txt").value = count;
+
+            // 累加：把 count 加一（等同於 count += 1）
+            count = count + 1; //count++也可以用
+        }
+
+        // 「開始累加」按鈕的處理：啟動每秒執行一次的計時器，並調整按鈕狀態
+        function startCount() {
+            // 啟動週期性計時器：每 1000ms 呼叫一次 countNum()
+            instanceId = setInterval(function () { countNum() }, 1000);
+
+            // 將「開始」按鈕設為不可點擊（加入 disabled 屬性；空字串即可代表布林屬性存在）
+            document.querySelector("button#btn_start").setAttribute("disabled", "");
+
+            // 將「結束」按鈕恢復可點（移除 disabled 屬性）
+            document.querySelector("button#btn_stop").removeAttribute("disabled");
+        }
+
+        // 「結束累加」按鈕的處理：停止計時器，並調整按鈕狀態
+        function stopCount() {
+            // 停止上面啟動的 setInterval，讓 countNum 不再被呼叫
+            clearInterval(instanceId);
+
+            // 將「開始」按鈕恢復可點
+            document.querySelector("button#btn_start").removeAttribute("disabled");
+
+            // 將「結束」按鈕設為不可點擊
+            document.querySelector("button#btn_stop").setAttribute("disabled", "");
+        }
+    </script>
+</body>
+
+
+</html>

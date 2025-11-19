@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 二維陣列範例：外層陣列的每個元素，自己也是一個陣列
+        let arr = [
+            ['a0', 'a1', 'a2', 'a3'],   // 第 0 列（索引 0）的子陣列
+            ['b0', 'b1', 'b2'],         // 第 1 列（索引 1）的子陣列
+            ['c0', 'c1', 'c2', 'c3', 'c4'], // 第 2 列（索引 2）的子陣列
+        ];
+        // 0-based 索引：arr[0] 取到第一列；arr[0][1] 取到第一列中的第 2 個元素
+        console.log(arr[0][1]); // 輸出 a1
+        // 取第 3 列（索引 2）中第 5 個元素（索引 4）
+        console.log(arr[2][4]); // 輸出 c4
+
+        // --- 建立一個一維陣列 arr1d：內容為 1~9 ---
+        let arr1d = [];                 // 建一個空陣列，用來放 1~9
+        for (let i = 1; i <= 9; i++) {    // i 從 1 跑到 9（含 9）
+            // 逐一把 i 推進陣列尾端
+            arr1d.push(i);
+        }
+        // 執行到這裡，arr1d 會是 [1,2,3,4,5,6,7,8,9]
+
+        // --- 嘗試用「重複加入同一個一維陣列」來做二維陣列 ---
+        let arr2d = [];     // 準備二維陣列的外層容器
+
+
+        for (let j = 1; j <= 9; j++) {    // j 從 1 跑到 9（做出 9 列）
+            // 這行把「同一個 arr1d 物件的參考(reference)」推入外層
+            // 注意：這不是複製內容，而是把同一個陣列物件放進去 9 次
+            arr2d.push(arr1d);
+        }
+        console.log(arr2d);             // 會看到 9 列，但每一列其實指向同一個 arr1d
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

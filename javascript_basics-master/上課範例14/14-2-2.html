@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!--
+      <input> 是「空元素（void element）」，本身沒有結束標籤內容區。
+      這裡給它 type="text" 與 id="txt"，value 先留空字串。
+    -->
+    <input type="text" id="txt" value="" />
+
+    <script>
+        // ============================== 取得元素 & 設定屬性 ==============================
+
+        // 取得 id 為 txt 的輸入欄位
+        let txt = document.querySelector("input#txt");
+
+        // setAttribute(屬性名, 值)：在「HTML 屬性層級」上新增或修改屬性 -----------------
+        // 為 <input> 加上一個標準屬性 name="txt"
+        txt.setAttribute("name", "txt");
+
+        // 指定 HTML 的 value 屬性為 "1234"
+        // ⚠️ 重點：input 的「HTML 屬性 value」 vs. 「DOM 屬性 .value」有差異
+        // - txt.getAttribute('value') 讀的是「初始值（HTML 原始字串）」
+        // - txt.value 讀/寫的是「目前顯示的即時值（使用者可改動）」
+        //   當你呼叫 setAttribute('value', ...) 時，瀏覽器也會同步更新 .value（當下會看到 1234）
+        //   但如果使用者後續在欄位內手動改成 5678：
+        //     - txt.value             -> "5678"（即時值）
+        //     - txt.getAttribute(...) -> 仍可能是 "1234"（初始屬性，當下不一定同步）
+        txt.setAttribute("value", "1234");
+
+        // 自訂資料屬性（HTML5 data-*）-----------------------------------------------
+        // data-* 允許你在標籤上安全地存放自訂資料（字串），不會與標準屬性衝突
+        txt.setAttribute("data-price", "10000");   // 注意：都是字串，若要數值運算請轉型
+        txt.setAttribute("data-title", "文字欄位");
+
+        // 提示：讀寫 data-* 的更建議做法是使用 dataset API：
+        //   txt.dataset.price  = "10000";   // 等同於 data-price
+        //   txt.dataset.title  = "文字欄位"; // 等同於 data-title
+        //   console.log(txt.dataset.price, txt.dataset.title);
+
+        // ============================== 輸出到頁面 ==============================
+
+        // document.write 會把字串直接寫進「目前的文件流」。
+        // ✅ 在文件仍在解析階段（就像此例）使用，會把內容插入到這一行所在位置之後。
+        // ❌ 若在頁面載入完成後再呼叫，會清空整個頁面並重寫，非常危險。
+        document.write("<hr />");
+
+        // 從 HTML 屬性層級讀取自訂屬性（初始字串）
+        document.write(txt.getAttribute('data-title') + "<br />");
+        document.write(txt.getAttribute('data-price') + "<br />");
+
+        // ------------------------------ 補充說明（示範，保留為註解） ------------------------------
+        // // 1) 讀取「即時值」與「初始值」的差異：
+        // console.log('即時值 .value =', txt.value);
+        // console.log('初始屬性 getAttribute(value) =', txt.getAttribute('value'));
+
+        // // 2) 以 dataset API 讀取 data-*（較直覺）：
+        // console.log('dataset.title =', txt.dataset.title); // "文字欄位"
+        // console.log('dataset.price =', txt.dataset.price); // "10000"
+
+        // // 3) 若要把 data-price 當數值運算，請先轉型：
+        // const price = Number(txt.dataset.price); // 或 parseInt/parseFloat
+        // console.log(price + 500); // 10500
+
+        // // 4) 取代 document.write 的較安全做法（推薦）：
+        // //    以 JS 建元素或設定 textContent/innerText 追加到頁面
+        // const p = document.createElement('p');
+        // p.textContent = `${txt.dataset.title}: ${txt.dataset.price}`;
+        // document.body.appendChild(p);
+
+        // // 5) 刪除屬性：
+        // txt.removeAttribute('data-price'); // 從 HTML 上移除 data-price
+        // delete txt.dataset.price;          // 也可用 dataset 刪除
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!--
+      指示文字與輸入框、按鈕，外加一個用來顯示錯誤訊息的 <p id="p01">
+      使用者應該輸入「5 到 10」之間的數字（含 5 與 10）。
+    -->
+    <p>請輸入 5 到 10 之間的數字</p>
+    <input id="demo" type="text">
+    <button type="button" id="btn_test">測試輸入</button>
+    <p id="p01"></p>
+
+    <script>
+        // 為按鈕註冊 click 事件
+        document.querySelector("button#btn_test").addEventListener("click", function (event) {
+            // 取得顯示訊息的 <p id="p01"> 節點，並清空內容
+            // innerHTML 會解析 HTML；若只要純文字建議用 textContent（較安全、效能也較好）
+            let message = document.getElementById("p01");
+            message.innerHTML = ""; // 或：message.textContent = "";
+
+            // 取得輸入框的字串值（注意：<input>.value 一律是「字串」）
+            let x = document.getElementById("demo").value;
+
+            //（建議）先去除使用者前後空白，避免輸入 " 7 " 被判定為空或非數字
+            // x = x.trim();
+
+            try {
+                // 1) 基本空值檢查
+                if (x == "") throw "欄位為空"; // 這裡丟出的是字串；實務上可改丟 Error 物件（見下方備註）
+
+                // 2) 型別檢查：是否為「可轉成數字」的內容？
+                // isNaN(x) 會先嘗試把 x 轉成數字再判斷是否為 NaN（屬於「寬鬆」判定）
+                // 更嚴謹寫法可用：Number.isNaN(Number(x))
+                if (isNaN(x)) throw "不是數字";
+
+                // 3) 類型轉換：把字串轉成 Number（"7" -> 7）
+                //    注意：Number("") 會變 0，但上面已經先檢查空字串了
+                x = Number(x);
+
+                // 4) 區間檢查：是否在 5 ~ 10 之間？
+                if (x > 10) throw "超過 10";
+                if (x < 5) throw "低於 5";
+
+                // 通過所有檢查：顯示成功訊息
+                alert("輸入正確!");
+            }
+            catch (errorMessage) {
+                // 走到這裡代表 try 區塊任何一處丟出了例外
+                // 此範例丟出的是字串，因此 errorMessage 是字串；若丟 Error 物件，則可用 errorMessage.message
+                message.innerHTML = "輸入錯誤: " + errorMessage;
+                //（更安全）message.textContent = `輸入錯誤: ${errorMessage}`;
+            }
+            finally {
+                // finally 一定會執行，不論 try 是否成功或 catch 是否有接到錯誤
+                // 把輸入框清空，方便使用者下一次重新輸入
+                document.getElementById("demo").value = "";
+            }
+
+            // 補充：
+            // - 此按鈕的 type="button"，不會觸發表單提交。若是 <button type="submit"> 放在 <form> 裡，
+            //   需要在事件中呼叫 event.preventDefault() 以避免頁面重新載入。
+            // - 使用 isNaN 時要注意寬鬆轉換的特性，例如 isNaN("  ") 會是 false（因為會被轉成 0），
+            //   所以建議先 trim()，或改用 Number.isNaN(Number(x)) 再加上 x.trim() !== "" 的檢查。
+            // - 丟例外時建議改丟 Error 物件（具備堆疊資訊與標準化訊息）：
+            //     throw new Error("欄位為空");
+            //   並在 catch(e) 中使用 e.message 取得文字：
+            //     catch (e) { message.textContent = "輸入錯誤: " + e.message; }
+        });
+    </script>
+</body>
+
+
+</html>

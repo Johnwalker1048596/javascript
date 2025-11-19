@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 建立一個新的 <div> 元素節點，尚未插入文件（只存在於記憶體）
+        let newDiv = document.createElement('div');
+
+        /**
+         * 設定元素的內建屬性（HTML Attributes / DOM Properties）
+         * 參考：https://developer.mozilla.org/zh-TW/docs/Web/HTML/Attributes
+         */
+        // 設定 id 屬性為 "myNewDiv"
+        // 等效寫法：newDiv.setAttribute('id', 'myNewDiv')
+        newDiv.id = "myNewDiv";
+
+        // 設定 class 屬性為 "box"
+        // 等效寫法：newDiv.setAttribute('class', 'box')
+        newDiv.className = "box";
+
+        // 建立一個文字節點（Text Node），內容為 "Hello world!"
+        // 注意：這只是「文字節點」，不是 HTML；不會被當作標籤解析
+        let textNode = document.createTextNode("Hello world!");
+
+        // 把剛建立的文字節點加到 newDiv 的子節點末端
+        // newDiv 現在的 DOM 結構相當於：<div id="myNewDiv" class="box">Hello world!</div>
+        newDiv.appendChild(textNode);
+
+        // 最後把 newDiv 插入到目前文件的 <body> 裡（成為實際可見的元素）
+        // 若頁面已有樣式 .box，可立即套用到這個新節點
+        document.body.appendChild(newDiv);
+    </script>
+</body>
+
+
+</html>

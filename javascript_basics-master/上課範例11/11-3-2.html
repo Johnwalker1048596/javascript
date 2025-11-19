@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="txt" value="">
+    <!-- 建立一個按鈕；使用「行內事件屬性」onclick，點擊時會呼叫全域函式 stopCount() -->
+    <button onclick="stopCount()" id="btn_stop">結束累加</button>
+
+    <script>
+        // 累加數字的變數；初始值為 0
+        let count = 0;
+
+        // 用來存放 setInterval 回傳的「計時器識別碼」（之後可用它來 clearInterval）
+        let instanceId;
+
+        // 每隔 1000 毫秒（1 秒）執行一次回呼函式
+        instanceId = setInterval(function () {
+            // 取得頁面上 id="txt" 的 <input> 元素（CSS 選擇器用 input#txt）
+            // 然後把目前的 count 值塞到這個輸入框的 value 屬性中
+            document.querySelector("input#txt").value = count;
+
+            // 把 count 加 1（相當於 count += 1）
+            count = count + 1;
+        }, 1000);
+
+        // 定義一個全域函式 stopCount，供按鈕 onclick 呼叫
+        function stopCount() {
+            // 清除上方啟動的 setInterval 計時器，停止之後的重複執行
+            clearInterval(instanceId);
+        }
+    </script>
+</body>
+
+</html>

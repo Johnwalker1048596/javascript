@@ -1,0 +1,41 @@
+<!DOCTYPE html> 
+<!-- 宣告這是 HTML5 文件，讓瀏覽器以標準模式解析 -->
+
+<html lang="en"> 
+<!-- 整個網頁的根元素。lang="en" 表示語言是英文（有助於 SEO 與語音輔助工具） -->
+
+<head> 
+<!-- <head> 區塊放置網頁設定資料（如 meta、title、CSS、JS 等） -->
+
+    <meta charset="UTF-8"> 
+    <!-- 設定字元編碼為 UTF-8，避免中文或特殊符號出現亂碼 -->
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+    <!-- 讓舊版 IE 使用最新的排版模式 (Edge 模式)，已較少使用但仍常見於模板 -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <!-- 控制在手機裝置的顯示比例：
+         width=device-width  → 寬度等於螢幕寬度
+         initial-scale=1.0   → 預設縮放比例為 100%（避免字太小） -->
+
+    <title>Document</title> 
+    <!-- 設定網頁標題，會顯示在瀏覽器分頁上 -->
+
+    <script>
+        // ↓↓↓ 以下是 JavaScript 程式區塊 ↓↓↓
+
+        var _b;   // ✅ 合法變數名稱，可以用底線開頭
+        var $a;   // ✅ 合法變數名稱，$ 也是允許的字元
+        var $3;   // ✅ 合法，數字可以出現在名稱中，但不能開頭
+        var cats; // ❌ 錯誤！變數名稱不能以數字開頭，會造成 SyntaxError
+                   //   正確寫法應該是：var cats3; 或 var _3cats;
+    </script>
+
+</head>
+
+<body>
+<!-- <body> 是放置實際會顯示在畫面上的內容，目前是空的 -->
+</body>
+
+</html>
+<!-- 結束整個 HTML 文件 -->

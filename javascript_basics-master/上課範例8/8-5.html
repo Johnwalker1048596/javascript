@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 初始化一個名為 listOfName 的陣列（array）
+        // 陣列中包含 4 個字串元素，索引依序為 0~3
+        // 0: 'Alex'，1: 'Bill'，2: 'Cook'，3: 'Darren'
+        let listOfName = ['Alex', 'Bill', 'Cook', 'Darren'];
+
+        // 使用 for...of 迴圈，逐一「取出陣列中的每個值」
+        // 說明：
+        // 1) for (let value of listOfName) 會依照順序把陣列項目的「值」賦給 value
+        // 2) 第一圈 value = 'Alex'，第二圈 value = 'Bill'，以此類推
+        // 3) 這裡用 let 宣告 value，作用域只在迴圈區塊內（每次迭代都是同一個區塊變數被重新指派）
+        for (let value of listOfName) {
+            // console.log() 是在瀏覽器的開發者工具主控台輸出文字
+            // 反引號 `...` 是「樣板字面值」（template literal），可用 ${變數} 直接插入變數值
+            // 這行會依序輸出：Alex、Bill、Cook、Darren（各一行）
+            console.log(`${value}`);
+        }
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 產生亂數：Math.random() 會回傳 [0, 1) 的浮點數（包含 0，但永遠小於 1）
+        console.log(Math.random()); // 第一次印出隨機小數，例如 0.1234...
+        console.log(Math.random()); // 第二次（每次結果獨立、近似均勻分布）
+        console.log(Math.random()); // 第三次
+        console.log(Math.random()); // 第四次
+
+        // 建立一個餐廳清單（陣列），每個元素是一家店名（字串）
+        let arrMeal = ['麥當勞', '肯德基', '摩斯漢堡', '頂呱呱', '漢堡王'];
+
+        // 取得隨機索引：
+        // Math.random() 產生 [0,1)；乘上陣列長度 → [0, arrMeal.length)
+        // Math.floor(...) 無條件捨去取整數 → 合法索引 0 ~ arrMeal.length - 1
+        let idxRandom = Math.floor(Math.random() * arrMeal.length);
+
+        // 用 document.write 輸出到頁面（文件流）——常用於教學示範
+        // 注意：若在文件載入完成後再呼叫 document.write，可能會覆蓋整個頁面
+        document.write(`我可以選擇的餐廳有: <br />`);
+
+        // 用 for 迴圈「列出所有餐廳」
+        // i 從 0 跑到 arrMeal.length - 1；每圈輸出對應的店名並換行（<br />）
+        for (let i = 0; i < arrMeal.length; i++) {
+            // arrMeal[i] 是第 i 家餐廳
+            document.write('● ' + arrMeal[i] + '<br />');
+        }
+
+        // 以「隨機索引」從陣列中取出店名，並輸出最終選擇
+        // arrMeal[idxRandom] 就是被選到的那家店
+        document.write(`今天中餐，我選擇 ${arrMeal[idxRandom]}`);
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

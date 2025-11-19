@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 一般來說，陣列索引從 0 開始，到 length-1 結束
+        let arr = ['Alex', 'Bill', 'Cook', 'Darren'];
+        // 建立一個含 4 個字串元素的陣列，索引分別是 0,1,2,3
+
+        console.log(arr[0]);  // 讀取索引 0 的元素 → 'Alex'
+        console.log(arr[3]);  // 讀取索引 3 的元素 → 'Darren'
+
+        console.log(arr[4]);  // 陣列只有 4 個元素(長度 4)，最大索引是 3
+        // 存取超出範圍會得到 undefined（注意是全小寫 undefined）
+
+        // 使用 for 迴圈依索引逐一取值
+        for (let i = 0; i < arr.length; i++) {
+            // i 從 0 開始；只要 i < arr.length(=4)[因為有四個元素所以長度是4]， 就進入迴圈；每圈 i++，因為i最大就到3而已所以全部索引的元素都讀得出來。
+            console.log(arr[i]); // 依序輸出：Alex, Bill, Cook, Darren
+        }
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

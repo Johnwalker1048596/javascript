@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 以 function 關鍵字「建立建構函式（constructor）」來當作類別使用
+        // 慣例：建構函式名稱開頭大寫（Person），代表可用 new 產生實例
+
+        let Person = function (name, gender, age) {
+            // 在建構過程中，this 會指向「即將被建立的那個實例物件」
+            this.name = name;    // 把參數 name 存到實例的屬性 name 上
+            this.gender = gender;// 把參數 gender 存到實例的屬性 gender 上
+            this.age = age;      // 把參數 age 存到實例的屬性 age 上
+
+            // 在建構函式內宣告一個實例方法 getAge（每個實例各自擁有一份）
+            this.getAge = function () {
+                return this.age; // 回傳該實例自己的 age 值（this 指向當前實例）
+            };
+        };
+
+        // 使用 new 關鍵字「實體化」兩個 Person 物件
+        // new 會做的事：建立新物件 → 把新物件的 [[Prototype]] 指向 Person.prototype
+        // → 執行 Person(...) 並讓 this 指向新物件 → 回傳這個新物件
+        let person1 = new Person("Alice", "女", 22); // 產生一個實例 person1
+        let person2 = new Person("Bill", "男", 18); // 產生另一個實例 person2
+
+        // 輸出兩個 person 的 name 屬性
+        console.log(person1.name); // 讀取 person1 的 name，預期輸出 "Alice"
+        console.log(person2.name); // 讀取 person2 的 name，預期輸出 "Bill"
+
+        // 取得 person1 的年齡：呼叫它的實例方法 getAge()
+        console.log(person1.getAge()); // 預期輸出 22
+
+        // 取得 person2 的年齡：呼叫它的實例方法 getAge()
+        console.log(person2.getAge()); // 預期輸出 18
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- ul：無序清單容器，id="myList" 方便用 JS 精準選取 -->
+    <ul id="myList">
+        <li>Item 01</li>
+        <li>Item 02</li>
+        <li>Item 03</li>
+    </ul>
+
+    <script>
+        /**
+         * 這段 <script> 放在 <ul> 後面執行，因此 DOM 中的 ul/li 已經建立完成，
+         * 可以直接操作節點，不必再監聽 DOMContentLoaded。
+         */
+
+        // 1) 取得父節點（容器）：id 為 myList 的 <ul>
+        //    querySelector 使用 CSS 選擇器；找不到會回傳 null（實務上可加防呆）
+        let myList = document.querySelector('ul#myList');
+
+        // 2) 取得「要被替換掉」的舊節點（oldNode）
+        //    document.querySelectorAll('li') 會在整個文件中找所有 <li>，回傳「靜態」NodeList
+        //    [1] 代表第二個 <li>（索引從 0 開始），也就是目前的 "Item 02"
+        //    ⚠️ 注意：這是全文件搜尋；若頁面上還有其他清單，可能誤選到別處的 <li>
+        //    建議用 myList.children[1] 或 myList.querySelectorAll('li')[1] 以限定範圍在 myList 之內
+        let oldNode = document.querySelectorAll('li')[1];
+        // 更穩健的替代寫法（二擇一即可）：
+        // let oldNode = myList.children[1];            // HTMLCollection（live）
+        // let oldNode = myList.querySelectorAll('li')[1]; // NodeList（static）
+
+        // 3) 建立新的 <li>（目前只在記憶體中，尚未掛入 DOM）
+        let newNode = document.createElement('li');
+
+        // 4) 建立純文字節點（Text Node），內容為 'Hello World!'
+        //    純文字不會被當成 HTML 解析，避免 XSS 風險
+        let textNode = document.createTextNode('Hello World!');
+
+        // 5) 把文字節點塞進新 <li>，現在 newNode 等同於：<li>Hello World!</li>
+        newNode.appendChild(textNode);
+
+        // 6) 用 replaceChild 以 newNode「取代」oldNode
+        //    語法：parent.replaceChild(newChild, oldChild)
+        //    效果：
+        //      - newNode 會佔據 oldNode 原本的位置（保留原排序）
+        //      - oldNode 會從 DOM 中被移除，但不會消失（會作為回傳值傳回來，可再利用）
+        //    回傳值：被移除的節點（這裡就是 oldNode）
+        let removed = myList.replaceChild(newNode, oldNode);
+
+        // 7) removed === oldNode（兩者是同一個物件）。如果想再把舊節點放到別處，還可以重新插入：
+        // myList.appendChild(removed); // 例如把舊節點加到最後
+
+        /**
+         * ✅ 執行後的結構（未把 removed 再塞回去的情況）：
+         * <ul id="myList">
+         *   <li>Item 01</li>
+         *   <li>Hello World!</li>  ← newNode 取代了原本的 "Item 02"
+         *   <li>Item 03</li>
+         * </ul>
+         */
+
+        // --- 補充：等價／替代寫法與常見坑（示範用註解保留） ---
+
+        // A) 省略 createTextNode，直接指定純文字（結果相同、較簡潔）：
+        // let li = document.createElement('li');
+        // li.textContent = 'Hello World!'; // 純文字安全，不解析為 HTML
+        // myList.replaceChild(li, myList.children[1]);
+
+        // B) 防呆：若 myList 或 oldNode 為 null/undefined，replaceChild 會丟 TypeError
+        // if (!myList || !oldNode) throw new Error('目標節點不存在，無法替換');
+
+        // C) 與 insertBefore() 的差異：
+        //    - insertBefore(newNode, refNode)：在 refNode「前面」插入，不會移除 refNode
+        //    - replaceChild(newNode, oldNode)：用 newNode「取代」oldNode，oldNode 會被移除並回傳
+
+        // D) 若 newNode 早已在 DOM 其他位置，replaceChild 會先把它「搬家」到 oldNode 的位置
+        //    節點在 DOM 中只能有一個父節點，重複插入等同於移動，而非複製
+
+        // E) querySelectorAll 回傳「靜態」NodeList；children 回傳「即時」HTMLCollection
+        //    若你在同一流程中增刪節點，children 的內容會即時反映變化，querySelectorAll 的不會
+
+        // F) 想同時替換內容又改 class/屬性，比較乾脆的做法是先組裝好 newNode 再 replace：
+        // newNode.className = 'highlight';
+        // newNode.setAttribute('data-id', 'x123');
+        // myList.replaceChild(newNode, oldNode);
+    </script>
+
+</body>
+
+
+</html>

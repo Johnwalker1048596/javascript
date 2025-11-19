@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // example
+        // let strName = 'Darren';
+        // console.log(strName);           // Darren   （變數本身）
+        // console.log(`Hi, ${strName}`);  // Hi, Darren（插值後的新字串）
+        // console.log("${strName}");      // ${strName}（純文字）
+        // let x = 5, y = 3;
+        // console.log(`總和是 ${x + y}`);           // 總和是 8
+        // console.log(`大寫：${strName.toUpperCase()}`); // 大寫：DARREN
+
+        // ---------- 宣告字串 ----------
+        // 使用單引號建立字串常值（String）
+        // 你要「直接拿變數」→ 用 strName。
+
+        // 你要「組字串並把變數嵌進去」→ 用反引號 + ${strName}。
+        let strName = 'Darren';
+
+        // ---------- 用「字串相加（串接）」輸出 ----------
+        // '+' 會把兩邊轉成字串後串起來
+        // 這裡會輸出：Hello World! Darren...
+        // 注意：空白要自己加在字面值裡（'Hello World! ' 後面有空白）
+        console.log('Hello World! ' + strName + '...');
+
+        // ---------- 用雙引號也可以建立字串 ----------
+        // 單引號 ' 與 雙引號 " 在 JS 都是字串界定符，功能等價
+        // 這裡會輸出：I love javascript! Darren...
+        console.log("I love javascript! " + strName + "...");
+
+        // ---------- 用樣板字面值（Template String / Template Literal）輸出 ----------
+        // 使用反引號 `（鍵盤數字1左邊那個），可直接在字串中插入變數/表達式
+        // ${...} 內可以放任意 JS 表達式（如：變數、a+b、函式呼叫等）
+        // 這裡會輸出：My name is Darren ...
+        //樣板字串使用的次數比較多
+        console.log(`My name is ${strName} ...`);
+
+        // ---------- 更多範例：插入多個變數 ----------
+        // 期望輸出：你好! 我是 Darren Yang
+        let fname = 'Darren';
+        let lname = 'Yang';
+        // 在樣板字面值中直接以 ${變數} 置入，空白字元同樣要自己加（${fname} 和 ${lname} 中間有空白）
+        console.log(`你好! 我是 ${fname} ${lname}`);
+
+        // ---------- 在 ${} 中做「即時運算」 ----------
+        // 宣告數值變數 a 與 b
+        let a = 5;
+        let b = 10;
+        // ${a + b} 會先計算 5 + 10 → 15
+        // ${2 * a + b} 會先算 2*5=10，再加 b=10 → 20
+        // 最終輸出：15, 20
+        console.log(`${a + b}, ${2 * a + b}`);
+
+        // --------- 補充小知識（僅註解）---------
+        // 1) 樣板字面值支援多行字串：
+        //    console.log(`第一行
+        //    第二行`);
+        // 2) 若要在單/雙引號字串中放入引號本身，需跳脫：
+        //    console.log('I\'m fine');  console.log("He said \"Hi\"");
+        //    用樣板字面值就不用為引號煩惱，但若需要輸出反引號本身要用 \` 跳脫。
+        // 3) 在使用 '+' 串接時，如果任一邊是字串，另一邊會被轉為字串（toString）再相加。
+        // 4) 國際化建議：UI 文字可集中管理（例如物件或 i18n 工具），避免硬編在多處。
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- ul：無序清單容器；id="myList" 方便用 JS 精準選取 -->
+    <ul id="myList">
+        <li>Item 01</li>
+        <li>Item 02</li> <!-- 這個會被刪除 -->
+        <li>Item 03</li>
+    </ul>
+
+    <script>
+        /**
+         * 這段 <script> 放在 <ul> 後面，因此當 JS 執行時，DOM 已經建立好 <ul>/<li>，
+         * 可直接存取元素，不必等 DOMContentLoaded。
+         */
+
+        // 1) 取得父節點（容器）：使用 CSS 選擇器選到 id 為 myList 的 <ul>
+        //    若找不到會回傳 null；實務上建議做防呆（見下方替代寫法）
+        let myList = document.querySelector('ul#myList');
+
+        // 2) 取得要被移除的子節點：
+        //    document.querySelectorAll('li') 會在「整個文件」中找所有 <li>，回傳「靜態」NodeList
+        //    [1] 表示第二個 <li>（索引從 0 開始），也就是目前的 "Item 02"
+        //    ⚠️ 這是全域搜尋；若頁面其他地方也有 <li>，可能會誤選到別的清單項目
+        //    更穩健的方式是「限定在 myList 底下」查找（見下方替代寫法）
+        let removeNode = document.querySelectorAll('li')[1];
+
+        // 3) 從父節點中移除指定的子節點
+        //    語法：parent.removeChild(child)
+        //    條件：child 必須真的是 parent 的直接子節點，否則會拋 NotFoundError
+        //    回傳值：被移除的節點（仍存在於記憶體，可再度插回 DOM 的其他位置）
+        let removed = myList.removeChild(removeNode);
+
+        /**
+         * ✅ 執行後的 DOM 結構：
+         * <ul id="myList">
+         *   <li>Item 01</li>
+         *   <li>Item 03</li>  ← 原本第二個 "Item 02" 已被移除
+         * </ul>
+         *
+         * 此時變數 removed 指向剛被移除的 <li>（內含 "Item 02" 文字）。
+         * 若需要，也可以再把 removed 插回任何地方，例如：
+         *   myList.appendChild(removed); // 會把它加到清單最後
+         */
+
+        // ------------------ 實務防呆與替代寫法（僅示範，保留為註解） ------------------
+
+        // A) 限定搜尋範圍在 myList 底下，避免誤選其他清單的 <li>
+        // let removeNode = myList.querySelectorAll('li')[1]; // NodeList（static）
+        // 或效能更好、語意更清楚（即時的 HTMLCollection）：
+        // let removeNode = myList.children[1];
+
+        // B) 防呆檢查：myList 存在、且第二個子元素存在，才移除
+        // if (myList && myList.children.length > 1) {
+        //   myList.removeChild(myList.children[1]);
+        // }
+
+        // C) 更現代、語意直覺的寫法：直接對節點呼叫 .remove()
+        //    好處：不需要先取得父節點；壞處：舊瀏覽器（非常老）可能不支援
+        // let removeNode = myList.children[1];
+        // removeNode?.remove(); // 若 removeNode 存在就移除
+
+        // D) 移除第一個或最後一個清單項目的快速方式：
+        // myList.firstElementChild?.remove(); // 移除第一個
+        // myList.lastElementChild?.remove();  // 移除最後一個
+
+        // E) 關於「靜態 NodeList vs 即時 HTMLCollection」：
+        //    - querySelectorAll 回傳「靜態」NodeList：之後 DOM 變更不會影響這個清單的內容
+        //    - children 回傳「即時」HTMLCollection：會即時反映 DOM 的變動
+        //    若你要在同一流程中多次增刪子節點並依索引操作，children 比較直觀
+
+        // F) 常見錯誤：
+        //    - 若 removeNode 不是 myList 的「直接」子節點，呼叫 removeChild 會拋 NotFoundError
+        //    - 若重複對同一個節點呼叫 removeChild 或 .remove()，第二次會因為它已不在 DOM 而失敗
+    </script>
+</body>
+
+
+</html>

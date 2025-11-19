@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 這裡示範「IIFE：立即執行函式（Immediately Invoked Function Expression）」
+        // 作用：建立一個暫時的私有作用域、避免汙染全域，並在定義後立即執行
+
+        // 顯示在 Console 面板
+        (                       // 左括號把後面的 function 變成「函式表達式」（而非函式宣告）
+            function () {       // 宣告一個匿名函式（無參數）
+                console.log('Hello World!'); // 在開發者工具的主控台輸出 'Hello World!'
+            }
+        )();                    // 右括號代表「呼叫」這個匿名函式；IIFE 的關鍵：定義完立即加 () 執行
+        // ← 這行的分號很重要，可避免與下一個 IIFE 貼在一起時的自動分號插入問題
+
+        // 顯示在 <body> 當中
+        (                       // 再次開始另一個 IIFE（新的私有作用域）
+            function () {       // 匿名函式，無參數
+                document.write('Good job!'); // 直接把文字寫進文件串流
+                // 注意：若在文件載入完成後呼叫，可能會覆蓋整個頁面內容（不建議在實務上使用）
+            }
+        )();                    // 立即呼叫執行
+
+        // 跳出訊息
+        (                       // 第三個 IIFE
+            function (name) {   // 匿名函式，帶一個參數 name
+                alert('Good job! ' + name);  // 顯示瀏覽器警示視窗（同步阻塞），內容為 'Good job! Darren'
+            }
+        )('Darren');            // 立即呼叫並傳入引數 'Darren'，因此 name='Darren'
+        // IIFE 也常用來帶入外部值，避免在函式內部直接依賴外部變數
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

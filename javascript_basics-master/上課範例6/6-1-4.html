@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 宣告一個變數 number，賦值為數字 7（注意：是 number 型別，不是字串）
+        let number = 7;
+
+        // switch 會拿「switch 後面的值」去和每個 case 做嚴格相等比較（===）
+        switch (number) {
+
+            // 第一個 case：字串 '7'
+            // 用嚴格相等比較：7 === '7' → false（型別不同：number vs string）
+            case '7':
+
+                console.log('string 7');
+                break; // 若進到這個分支，break 會跳出 switch，不再往下比
+
+            // 第二個 case：數字 7
+            // 比較：7 === 7 → true（值與型別都相同）
+            case 7:
+                console.log('number 7'); // 會執行這行
+                break; // 跳出 switch，避免「落空(fall-through)」繼續往下執行
+
+            // 第三個 case：字串 'number'
+            // 比較：7 === 'number' → false
+            case 'number':
+                console.log('string number');
+                break; // 若前面命中、沒 break，就會一路執行到這裡；但本例不會
+
+            // 若以上所有 case 都不相等，就會執行 default 區塊
+            default:
+                console.log('string default');
+        }
+
+        // 因為命中了 case 7，所以主控台輸出：number 7
+        // 輸出 number 7
+    </script>
+
+
+</head>
+
+<body>
+
+</body>
+
+</html>

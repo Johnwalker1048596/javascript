@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        /**
+         * 確認對話方塊 window.confirm()
+         * 因為是 window 的方法，所以可以直接寫 confirm()
+         * 按下「確定」會回傳 true；按下「取消」會回傳 false
+         */
+        if (confirm('請問您確定要送出資料嗎?')) { // 開啟同步的確認對話框；回傳布林值據以判斷
+            /**
+             * 警示對話方塊 window.alert()
+             * 因為是 window 的方法，所以可以直接寫 alert()
+             * 會顯示訊息並阻塞（使用者按下「確定」後才繼續）
+             */
+            alert('已送出');                         // 若剛剛按「確定」，這裡彈出「已送出」
+        } else {
+            alert('已取消');                          // 若剛剛按「取消」，這裡彈出「已取消」
+        }
+
+        /**
+         * 提示對話方塊 window.prompt()
+         * 因為是 window 的方法，所以可以直接寫 prompt()
+         * 會顯示輸入欄位給使用者，回傳輸入字串；按「取消」回傳 null
+         */
+        let name = prompt("請輸入您的稱呼:");        // 打開輸入框，將使用者輸入（或 null）存到 name 變數
+        alert(`您的稱呼: ${name}`);                  // 以樣板字面值顯示輸入結果（可能是字串或 null）
+        console.log(`您的稱呼: ${name}`);            // 同一訊息寫到主控台，便於開發者檢視
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

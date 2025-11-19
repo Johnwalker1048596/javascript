@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // ===== ① 先在 Console 面板輸出 1~9 的九九乘法表 =====
+        for (let i = 1; i <= 9; i++) {             // 外層迴圈：i 由 1 跑到 9，代表「第 i 段（i 的乘法表）」
+            for (let j = 1; j <= 9; j++) {           // 內層迴圈：j 由 1 跑到 9，和 i 相乘
+                // 在 Console 面板輸出一行結果，例如：1 * 1 = 1、1 * 2 = 2、…、9 * 9 = 81
+                // 使用樣板字面值（template literal）把變數插入字串：`... ${i} ... ${j} ... ${i*j} ...`
+                console.log(`${i} * ${j} = ${i * j}`);
+            }
+        }
+        // 所以下面的程式語言是把九九乘法直接輸入到網頁上
+        // ===== ② 再把相同內容輸出到「網頁畫面」 =====
+        for (let i = 1; i <= 9; i++) {             // 外層：一樣是第 i 段
+            for (let j = 1; j <= 9; j++) {           // 內層：j 從 1 到 9
+                // 在網頁上直接寫出每一筆結果
+                // &nbsp; 是不斷行空白（non-breaking space），讓每筆之間有間距
+                // document.write(網頁內容)括號裡面的東西是直接顯示在網頁上的內容
+                document.write(`${i} * ${j} = ${i * j} &nbsp;`);
+            }
+            // 每跑完一個 i（也就是印完整個「i 的乘法表」），就換一行
+            document.write('<br />');
+        }
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

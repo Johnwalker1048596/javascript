@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 建立一個物件 cat，使用「物件常值（object literal）」語法
+        // 這個物件目前有三個屬性：legs、name、color
+        // 注意行尾逗號在物件裡是允許的（最後一個屬性後面加逗號也可）
+        let cat = {
+            legs: 4,
+            name: 'Doraemon',
+            color: 'blue',
+        };
+
+        // ——— 以「中括號語法」來存取屬性（Bracket notation） ———
+        // 中括號裡面放字串鍵名
+        console.log(cat['legs']); // 讀取 legs，輸出 4
+        console.log(cat['name']); // 讀取 name，輸出 Doraemon
+
+        // ——— 以「點語法」來存取屬性（Dot notation） ———
+        // 與上面效果相同，只是寫法較精簡、可讀性高
+        console.log(cat.legs);  // 輸出 4
+        console.log(cat.color); // 輸出 blue
+
+        // ——— 新增/修改屬性 ———
+        // 用中括號語法新增一個新鍵 eye_color，值為 'black'
+        //（如果原本沒有這個鍵，就是「新增」；如果已存在，就是「覆寫」）
+        cat['eye_color'] = 'black';
+
+        // 用點語法新增一個新鍵 habbit（原文拼字如此；鍵名就以你寫的字面為準）
+        cat.habbit = 'plays with Nobita';
+
+        // ——— 輸出整個物件 ———
+        // 會在 Console 顯示目前 cat 的所有鍵值
+        // 常見鍵順序：先是定義時的既有鍵（legs、name、color），接著是後來新增的（eye_color、habbit）
+        //（實務上，Console 物件展開時顯示的是「當下狀態」）
+        console.log(cat);
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 宣告區域變數 x，數值型別 Number，起始值 10
+        let x = 10;
+
+        // 宣告區域變數 y，起始值 5
+        let y = 5;
+
+        // 加法：10 + 5 = 15，印到主控台
+        console.log(x + y); // 15
+
+        // 減法：10 - 5 = 5
+        console.log(x - y); // 5
+
+        // 乘法：10 * 5 = 50
+        console.log(x * y); // 50
+
+        // 除法：10 / 5 = 2（JS 的 Number 是浮點數，不整除會有小數）
+        console.log(x / y); // 2
+
+        // 餘數（取餘數）：10 % 5 的餘數是 0
+        console.log(x % y); // 0
+
+        // 後置遞增：x 自身加 1；此行執行後 x 變成 11
+        // （注意：x++ 本身作為表達式會回傳「舊值」，但這裡單獨使用不影響）
+        // console.log(x++) ; //10
+        // console.log(x) ;//11
+        // console.log(++x) ; //11
+        // console.log(x) ; //11
+        x++;
+
+        // 印出目前 x 的值（11）
+        console.log(x); // 11
+
+        // 後置遞減：y 自身減 1；此行執行後 y 變成 4
+        // （y-- 作為表達式會回傳「舊值」，此處單獨使用）
+        y--;
+
+        // 印出目前 y 的值（4）
+        console.log(y); // 4
+
+        // 指數運算：y 的三次方。此時 y = 4，所以 4 ** 3 = 64
+        // 等價於 Math.pow(y, 3)
+        console.log(y ** 3); // 64
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

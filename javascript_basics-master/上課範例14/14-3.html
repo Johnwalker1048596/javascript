@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- p：段落元素，這裡直接使用「行內樣式（inline style）」設定三個 CSS 屬性
+         - color: #7878ff  → 文字顏色（藍紫）
+         - line-height: 3  → 行高為字體大小的 3 倍（無單位 = 乘數）
+         - font-size: 30px → 字體大小 30 像素
+         <br /> 代表換行，讓 "Good job!" 另起一行 -->
+    <p style="color: #7878ff; line-height: 3; font-size: 30px;">Hello World<br />Good job!</p>
+
+    <script>
+        // 取得第一個 <p> 元素
+        let p = document.querySelector('p');
+
+        // ====== 輸出目前 <p> 的「行內樣式值」到頁面上 ======
+        // ⚠️ document.write 會把字串直接寫進「目前文件流」。
+        //    在載入階段使用（像這裡）OK，但若在載入後使用，可能會清空整頁內容，實務上少用。
+        document.write("<br />");
+
+        // p.style 只反映「行內樣式（style="" 裡）」，不包含外部或內嵌 <style> 的規則。
+        // 若要取得「最終計算樣式」（包含繼承與 CSS 檔案），請用 getComputedStyle(p)。
+        document.write(p.style.color + "<br />");       // "#7878ff"
+        document.write(p.style.lineHeight + "<br />");  // "3"（字串，無單位 = 乘數）
+        document.write(p.style.fontSize + "<br />");    // "30px"
+
+        // ====== 透過 JS 動態修改樣式（會改到行內樣式） ======
+
+        // 1) 改變文字顏色（點陣/十六進位/rgba 都可）
+        p.style.color = '#ff0000'; // 現在字會變成紅色
+
+        // 2) 使用「中括號」與原生 CSS 名稱（含連字號）設定：
+        //    當屬性名稱有 '-'（例如 'font-size'），無法用點記法（p.style.font-size 會被當成減法），
+        //    因此可用 bracket notation 或 setProperty 來設定。
+        p.style['font-size'] = '80px';  // 等同 p.style.setProperty('font-size', '80px');
+
+        // 3) 中括號也能搭配 camelCase（這行等同 p.style.backgroundColor = '#CFEE99'）
+        //    CSS 的 'background-color' 在 JS 的 style 物件上對應為 'backgroundColor'
+        p.style['backgroundColor'] = '#CFEE99'; // 設定背景色為淡綠
+
+        // ====== 補充與最佳實務（示範放註解） ======
+
+        // A) 若要取得「計算後」的最終樣式（包含 CSS 規則與繼承），用：
+        // const cs = getComputedStyle(p);
+        // console.log(cs.color);       // 可能回傳 rgb() 形式，例如 "rgb(255, 0, 0)"
+        // console.log(cs.lineHeight);  // 在 font-size=80px、line-height=3 時，通常為 "240px"
+
+        // B) 設定/移除帶連字號的屬性，setProperty / removeProperty 更直覺：
+        // p.style.setProperty('font-size', '80px');
+        // p.style.removeProperty('font-size');
+
+        // C) line-height 寫成「無單位數字」代表乘數（更推薦、跨環境更穩）；
+        //    寫成 '240px' 也可以，但就不會隨字體大小自動等比調整。
+
+        // D) 不建議在實務中使用 document.write 輸出資料。
+        //    可改用節點 API：
+        // const info = document.createElement('div');
+        // info.textContent = `color=${p.style.color}, line-height=${p.style.lineHeight}, font-size=${p.style.fontSize}`;
+        // document.body.appendChild(info);
+    </script>
+</body>
+
+</html>

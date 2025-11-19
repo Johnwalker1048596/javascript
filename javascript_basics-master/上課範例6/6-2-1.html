@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 宣告變數 count，初始值為 1
+        let count = 1;
+
+        // while 迴圈：只要條件(count <= 7)為 true，就反覆執行大括號內的程式
+        while (count <= 7) {
+
+            // 把目前的 count 值印到瀏覽器主控台（Console）
+            // 第一次是 1，之後每圈遞增：2、3、...、7
+            console.log(count);
+
+            // 將 count 自增 1（等同於 count = count + 1）or count += 1
+            // 沒有這行會變成無限迴圈，因為 count 永遠不會變大到超過 7
+            count++;
+        }
+
+        // 迴圈結束時，代表條件已不成立：count 會變成 8（8 <= 7 為 false）
+        // 因此最終輸出是 1 到 7，各自獨立一行（console.log 會換行）
+        // 輸出 1 2 3 4 5 6 7 (console.log 會斷行)
+    </script>
+
+
+
+</head>
+
+<body>
+
+</body>
+
+</html>

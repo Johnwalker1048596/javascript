@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // re = Regular Expression（正則表達式）
+
+        /**
+         * ======================= re.test() =======================
+         * 用來「測試」字串是否符合正則。
+         * 回傳：布林值（true/false），不會回傳配對內容。
+         */
+        let str01 = 'cccA0001';       // 測試字串
+        let re01 = /A[0-9]+/;        // 模式：A 後面接 1 個以上數字（等同於 /A\d+/）
+        if (re01.test(str01)) {       // 若有至少一處符合，回傳 true
+            console.log(`re.test(str) 回傳結果: true`);
+        } else {
+            console.log(`re.test(str) 回傳結果: false`);
+        }
+
+        /**
+         * ======================= str.match(re) =======================
+         * 以「字串方法」去找所有符合 re 的片段。
+         * 若 re 有 g（global）旗標：回傳「所有符合項目」的陣列。
+         * 若 re 沒有 g：回傳「第一個符合」的細節（含群組）的陣列。
+         * 配對失敗回傳 null。
+         */
+        let str02 = '1992, 2019, 1789, 1776, 1024, 3000, 4096, 8192';
+        let re02 = /\d{4}/g;       // 連續 4 位數字；加 g 代表全域找出所有
+        let match02 = null;
+        if ((match02 = str02.match(re02)) != null) {
+            console.log(`str02.match(re02) 的結果是否為 Array? ${Array.isArray(match02)}`); // true
+            console.log(match02);      // 例如：["1992","2019","1789",...]
+            for (let num of match02) { // 逐一輸出每個 4 位數
+                console.log(num);
+            }
+        } else {
+            console.log(`str02.match(re02) 的結果為 null`);
+        }
+
+        /**
+         * ======================= re.exec(str)（無群組） =======================
+         * 使用「正則物件」逐次執行 exec，常與 while 迴圈搭配。
+         * re 必須帶 g 旗標才能逐條往後找；每次成功會移動 re.lastIndex。
+         * 回傳值是「類陣列」結果，索引 0 是整個符合字串；另含 index、input、groups 等欄位。
+         */
+        let str03 = `A0001, B0978, X9487, Y8787, Z5432`;
+        let re03 = /[A-Z][0-9]+/g;  // 1 個大寫字母 + 1 個以上數字
+        let match03 = null;
+        while ((match03 = re03.exec(str03)) !== null) {
+            console.log(match03);
+            // 例：
+            // [
+            //   "A0001",
+            //   index: 0,
+            //   input: "A0001, B0978, X9487, Y8787, Z5432",
+            //   groups: undefined
+            // ]
+            // 注意：每次 exec 成功 re03.lastIndex 都會往後推，直到回傳 null。
+        }
+
+        /**
+         * ======================= re.exec(str)（有群組） =======================
+         * 與上面類似，但在正則中用括號 () 定義「擷取群組」。
+         * match[0]：整段符合
+         * match[1]、match[2]...：各群組內容（這裡只有 1 個群組：sticker 的數字代碼）
+         */
+        let str04 = `background-image:url(https://stickershop.line-scdn.net/stickershop/v1/sticker/318800562/android/sticker.png;compress=true);
+background-image:url(https://stickershop.line-scdn.net/stickershop/v1/sticker/318800558/android/sticker.png;compress=true);
+background-image:url(https://stickershop.line-scdn.net/stickershop/v1/sticker/318800559/android/sticker.png;compress=true);`;
+
+        // 說明：
+        // https?      -> 匹配 http 或 https
+        // \.          -> 句點需跳脫
+        // ([0-9]+)    -> 「群組 1」：連續數字（我們要擷取的貼圖代碼）
+        // 其餘為完整網址路徑的精確比對
+        let re04 = /https?:\/\/stickershop\.line-scdn\.net\/stickershop\/v1\/sticker\/([0-9]+)\/android\/sticker\.png/g;
+        let match04 = null;
+        while ((match04 = re04.exec(str04)) !== null) {
+            console.log(`圖片網址為: ${match04[0]}`); // 整段網址
+            console.log(`圖片名稱為: ${match04[1]}`); // 群組 1：數字代碼，例如 318800562
+        }
+        // 提醒：
+        // - 也可用 ES2020 的 str.matchAll(re)（需帶 g），更直覺取得所有群組結果：
+        //   for (const m of str04.matchAll(re04)) { console.log(m[0], m[1]); }
+        // - 若重複在不同字串上用同一個 /.../g 物件，請把 re.lastIndex = 0 重置，避免從中途開始。
+
+        /**
+         * ======================= string.split(re) =======================
+         * 用正則當作分隔符把字串切成陣列。
+         * 若正則含「捕獲群組」，群組的內容也會被放進結果陣列（這裡沒有）。
+         */
+        let str05 = `如何讓你遇見我
+
+在我最美麗的時刻
+
+為這
+
+我已在佛前 求了五百年
+
+求他讓我們結一段塵緣
+
+佛於是把我化作一棵樹
+
+長在你必經的路旁
+
+陽光下慎重地開滿了花
+
+朵朵都是我前世的盼望
+
+當你走近 請你細聽
+
+那顫抖的葉是我等待的熱情
+
+而當你終於無視地走過
+
+在你身後落了一地的
+
+朋友啊 那不是花瓣
+
+是我凋零的心
+
+——席慕蓉《一朵開花的樹》`;
+
+        // 以換行 \n、半形/全形逗號與句號、驚嘆號作為分隔符
+        // 註：split 使用正則時，不必加 g，也會重複分割整串字
+        let re05 = /\n|,|\.|，|。|！/;
+
+        // ❗ 這行未用 let/const 宣告，會建立「隱式的全域變數」arr05（非嚴格模式下才允許）
+        //    建議加上 let/const 避免污染全域命名空間與潛在衝突
+        // arr05 = str05.split(re05);
+        let arr05 = str05.split(re05);
+
+        // 目前陣列中會包含很多空字串（例如連續換行、句末符號）
+        // 原始作法：用 delete 移除空字串
+        for (let key in arr05) {
+            // delete 只會把該索引刪成「空洞」（值變成 undefined），陣列長度不變
+            if (arr05[key] == '') delete arr05[key];
+        }
+
+        /**
+         * 接著把非 undefined 的值搬到新陣列，去除空洞
+         * 這段等於「壓縮陣列」
+         */
+        let arrTmp = [];
+        for (let value of arr05) {
+            if (value != undefined) arrTmp.push(value);
+        }
+        arr05 = arrTmp; // 用整理後的陣列覆蓋
+
+        // 顯示結果
+        console.log(arr05);
+
+        // ======================= 實務小技巧／更簡潔的寫法（保留示範） =======================
+        // 1) 用 filter 直接去掉空字串（不必 delete + 重新拷貝）
+        // let arr05b = str05.split(re05).filter(s => s.trim() !== '');
+        // console.log(arr05b);
+
+        // 2) 分隔符更完整可考慮也切掉「空白字元群」：
+        // let arr05c = str05.split(/[\n，。！,.\s]+/).filter(Boolean);
+        // // [\s] 包含空白、tab 等；+ 代表 1 次以上的連續空白/標點一併吃掉
+        // console.log(arr05c);
+
+        // 3) 若需要同時保留分隔符（例如想知道是哪個標點），可以把分隔符放到「捕獲群組」中，
+        //    split 會把群組內容也推入結果（注意之後要把群組濾掉或另外利用）：
+        // let parts = str05.split(/([\n，。！,.\s]+)/);
+
+    </script>
+</body>
+
+
+</html>

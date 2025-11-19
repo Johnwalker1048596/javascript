@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- <p> 是段落元素；這三行會在頁面上依序顯示三句文字 -->
+    <p class="myClass">問世間，</p>
+    <p class="myClass">情是何物，</p>
+    <p class="myClass">直教生死相許。</p>
+
+    <script>
+        // 使用 document.querySelector('p') 從文件中「選擇第一個」符合選擇器的元素
+        // 這裡的選擇器是 'p'（CSS 選擇器語法），代表「第一個 <p>」
+        // 回傳型別：Element（若找不到會回傳 null）
+        let p = document.querySelector('p');
+
+        // 透過元素的 style 屬性設定「行內樣式」（inline style）
+        // 將該 <p> 的背景顏色設為 #7878ff（十六進位色碼，一種藍紫色）
+        // 注意：這只會影響「第一個被選到的 <p>」，不會改到其他 <p>
+        p.style.backgroundColor = '#7878ff';
+    </script>
+</body>
+
+</html>

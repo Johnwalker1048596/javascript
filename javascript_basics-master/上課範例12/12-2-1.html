@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        /**
+         * window.navigator 的範例：
+         * 透過 userAgent 取得瀏覽器回報的作業環境與裝置資訊字串
+         */
+
+        // 準備一個字串變數，稍後用來描述「目前是手機還是桌機瀏覽器」
+        let strBrowser = '';
+
+        // 取得使用者代理字串（User-Agent）
+        // 這是一段由瀏覽器提供、包含瀏覽器/系統/裝置線索的長字串
+        // 例：Chrome on Windows 可能長得像：
+        // "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ... Chrome/141.0.0.0 Safari/537.36"
+        let strUsrAg = window.navigator.userAgent;
+
+        // 直接把整段 UA 字串寫到頁面上
+        // document.write 會把文字插入到目前的文件串流中（僅適合教學或非常簡單的範例）
+        document.write(strUsrAg);
+
+        // 再寫入一條水平線 <hr> 當作分隔
+        document.write('<hr>');
+
+        // 檢查 UA 字串裡是否包含 "Mobile"
+        // indexOf 找到時傳回 >= 0 的索引，找不到傳回 -1
+        if (strUsrAg.indexOf("Mobile") > -1) {
+            // UA 中含有 "Mobile" → 粗略判斷為「手機瀏覽器」
+            strBrowser = "手機的瀏覽器";
+        } else {
+            // 否則視為「桌機瀏覽器」
+            strBrowser = "個人電腦(桌機)的瀏覽器";
+        }
+
+        // 把判斷結果輸出到頁面
+        document.write("您正在使用: " + strBrowser);
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

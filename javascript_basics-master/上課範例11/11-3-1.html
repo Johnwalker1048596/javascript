@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 三秒後跳出訊息 Hello World
+        // setTimeout(回呼函式, 延遲毫秒數)；只執行一次
+        setTimeout(function () {          // 傳入一個匿名函式作為「到點要執行的工作」
+            alert('Hello World');         // 到時間後顯示系統提示視窗（同步阻塞）
+        }, 3000);                         // 延遲 3000ms（約 3 秒）；實際時間受事件迴圈影響，非絕對精準
+
+
+        // 自訂函式後，使用 setTimeout 來調用自訂函式
+        function getMessage01() {          // 宣告一個可重複使用的函式
+            alert('Good job!');           // 顯示一段訊息
+        }
+        setTimeout(getMessage01, 8000);   // 注意：這裡傳「函式參考」而非 getMessage01()
+        // 8 秒後（約 8000ms）由瀏覽器呼叫 getMessage01
+
+
+        // 也可以自帶參數
+        function getMessage02(greeting, name) { // 宣告可接兩個參數的函式
+            alert(`${greeting}, ${name}`);     // 使用樣板字面值把參數插入字串
+        }
+        setTimeout(getMessage02, 13000, 'Hi', 'Darren');
+        // 第 3、4（之後）個參數會當作引數傳給回呼函式：
+        // 等同於 13 秒後執行：getMessage02('Hi', 'Darren')
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        // 宣告一個變數 bool，並用「三元運算子」根據條件給值
+        // (1 > 2) 先被評估：1 是否大於 2？結果是 false
+        // 條件為 false 時，三元運算子回傳冒號右邊的值 → false
+
+        // let bool; 
+        // if (1 > 2){
+        //     bool = true;
+        // }else{
+        //     bool = false;
+        // }
+        // console.log(bool);  較冗長的寫法
+        let bool = (1 > 2) ? true : false; //較精簡的寫法
+
+        // 把變數 bool 的值印到瀏覽器主控台（Console）
+        // 由於上面算出來是 false，所以主控台會看到 false
+
+        console.log(bool);
+        // 輸出 false
+
+        // 宣告變數 x，指定數值 3
+        let x = 3;
+
+        // 宣告變數 y，指定數值 4
+        let y = 4;
+
+        // 宣告變數 answer，依條件 (x > y) 決定要放哪一個字串
+        // 先評估條件：3 是否大於 4？結果是 false
+        // 因為條件為 false，所以取冒號右邊的字串 'x is less than y'
+        let answer = (x > y) ? 'x is greater than y' : 'x is less than y';
+
+        // 把 answer 的內容印到主控台
+        // 依上面的判斷，會印出 'x is less than y'
+        console.log(answer);
+        // 輸出 x is less than y 
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

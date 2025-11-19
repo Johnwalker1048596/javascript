@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 宣告三個商品價格（Number 型別）
+        let price_a = 100; // A 價格 = 100
+        let price_b = 50;  // B 價格 = 50
+        let price_c = 100; // C 價格 = 100（與 A 相同）
+
+        // > 大於運算子：100 是否大於 50？是 → 回傳 true
+        console.log(price_a > price_b);  // true
+
+        // < 小於運算子：100 是否小於 50？否 → 回傳 false
+        console.log(price_a < price_b);  // false
+
+        // == 寬鬆相等（會做型別轉換）：100 是否等於 50？否 → false
+        // ⚠ 建議實務使用「=== 嚴格相等」避免型別轉換造成誤判
+        console.log(price_a == price_b); // false
+
+        // >= 大於等於：100 是否大於等於 50？是 → true
+        console.log(price_a >= price_b); // true
+
+        // <= 小於等於：100 是否小於等於 50？否 → false
+        console.log(price_a <= price_b); // false
+
+        // 與 price_c 比較（兩者同為 100）
+        // > 大於：100 是否大於 100？否 → false（相等不算大於）
+        console.log(price_a > price_c);  // false
+
+        // < 小於：100 是否小於 100？否 → false（相等不算小於）
+        console.log(price_a < price_c);  // false
+
+        // == 寬鬆相等：100 是否等於 100？是 → true
+        // ⚠ 更推薦寫成（示例）console.log(price_a === price_c) 以嚴格相等比較
+        console.log(price_a == price_c); // true
+
+        // >= 大於等於：100 是否大於等於 100？是（因為相等）→ true
+        console.log(price_a >= price_c); // true
+
+        // <= 小於等於：100 是否小於等於 100？是（因為相等）→ true
+        console.log(price_a <= price_c); // true
+
+        // ---- 進階補充（僅註解）----
+        // 1) 在比較不同型別（例如 '100' 與 100）時，== 會嘗試轉型，=== 不會：
+        //    '100' == 100   → true（字串被轉為數字）
+        //    '100' === 100  → false（型別不同）
+        // 2) 比較 NaN：任何與 NaN 的相等比較都為 false，包括 NaN == NaN。
+        //    可用 Number.isNaN(value) 來檢查是否為 NaN。
+    </script>
+
+
+</head>
+
+<body>
+
+</body>
+
+</html>

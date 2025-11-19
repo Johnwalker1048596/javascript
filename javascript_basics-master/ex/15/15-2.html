@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 表單：method="post"；action="" 代表（若未攔截提交）會送到同一頁 -->
+    <!-- 小更正：<lable> 拼錯，應為 <label> -->
+    <form id="myForm" method="post" action="">
+        <label>您的身分證字號：</label>
+        <!-- 使用者輸入框（目前未加任何 HTML 層級的驗證約束） -->
+        <input type="text" id="idNum" value="" />
+        <!-- submit 會觸發表單提交；我們稍後用 JS 攔截 -->
+        <input type="submit" id="btn" value="檢查" />
+    </form>
+
+    <script>
+        // 監聽送出按鈕的點擊（也可監聽 form 的 submit 事件—見下方補充）
+        document.querySelector('input#btn').addEventListener('click', function (event) {
+            // 阻止表單的預設提交行為，改由 JS 自行檢查
+            event.preventDefault();
+
+            // 取得輸入框節點
+            let input = document.querySelector('input#idNum');
+
+            // 基本格式檢查用的正則：
+            // ^            ：開頭
+            // [A-Z]        ：第一碼為大寫英文字母
+            // [1-2]        ：第二碼為 1 或 2（1：男、2：女；外籍新式證號可能為 A~Z + [8-9]，此處僅示範本國舊規則）
+            // \d{8}        ：接 8 碼數字
+            // $            ：結尾
+            let re = /^[A-Z][1-2]\d{8}$/;
+
+            // 測試 input.value 是否符合格式（僅「形狀」檢查，非完整檢核碼）
+            if (re.test(input.value)) {
+                alert('身分證格式正確!');
+            } else {
+                alert('你的身分證格式有誤…');
+            }
+        });
+    </script>
+</body>
+
+</html>

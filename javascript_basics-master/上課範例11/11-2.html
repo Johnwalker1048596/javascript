@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 建立一個 Date 物件，抓取「此刻」的本地日期時間（依瀏覽器/系統時區）
+        let date = new Date();
+
+        // 預先宣告要用來存放各欄位的變數（年、月、日、時、分、秒）
+        let year, month, day, hour, minute, second;
+
+        // 取得西元年（四位數），例如 2025
+        year = date.getFullYear();
+
+        // 取得月份：Date 的 getMonth() 回傳 0~11（0 代表一月），所以要 +1 → 1~12
+        month = date.getMonth() + 1;
+        // 若月份小於 10，補零成兩位數字串（例如 3 → '03'）
+        if (month < 10) {
+            month = '0' + month;
+        }
+
+        // 取得日期（日）：當月第幾天，範圍 1~31
+        day = date.getDate();
+        // 小於 10 補零（例如 7 → '07'）
+        if (day < 10) {
+            day = '0' + day;
+        }
+
+        // 取得小時（24 小時制），範圍 0~23
+        hour = date.getHours();
+        // 小於 10 補零（例如 9 → '09'）
+        if (hour < 10) {
+            hour = '0' + hour;
+        }
+
+        // 取得分鐘，範圍 0~59（例如 58）
+        minute = date.getMinutes();
+        // 小於 10 補零（例如 5 → '05'）
+        if (minute < 10) {
+            minute = '0' + minute;
+        }
+
+        // 取得秒數，範圍 0~59（例如 53）
+        second = date.getSeconds();
+        // 小於 10 補零（例如 3 → '03'）
+        if (second < 10) {
+            second = '0' + second;
+        }
+
+        // 以樣板字面值組成標準時間格式：YYYY-MM-DD HH:MM:SS，並輸出到主控台
+        console.log(`${year}-${month}-${day} ${hour}:${minute}:${second}`);
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>

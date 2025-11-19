@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 三個按鈕：
+         - #btn01 預設只有 id
+         - #btn02 有 id 與 name="btn02"
+         - #btn03 直接在 HTML 上綁了 inline onclick（"javascript:" 前綴其實多餘） -->
+    <button id="btn01">按鈕01</button>
+    <button id="btn02" name="btn02">按鈕02</button>
+    <button id="btn03" onclick="javascript: alert('btn03');">按鈕03</button>
+
+    <script>
+        /* ====================== 取得與設定屬性（setAttribute） ====================== */
+
+        // 使用 CSS 選擇器抓到 id 為 btn01 的 <button>
+        // 小技巧：因為 id 全域唯一，'#btn01' 即可，不一定要寫 'button#btn01'
+        let btn01 = document.querySelector("button#btn01");
+
+        // setAttribute(屬性名, 值) 會在「HTML 屬性層級」上設定/新增屬性
+        // 這裡給 <button id="btn01" name="btn01">...，讓它多一個 name 屬性
+        btn01.setAttribute("name", "btn01");
+
+        // 設定 disabled「布林屬性（boolean attribute）」：
+        // 只要屬性存在（不論值是 ""、"true"、"false"），按鈕就會被停用
+        // 等價於 <button id="btn01" disabled>
+        btn01.setAttribute("disabled", "");
+
+        // ✅ 實務對應的屬性層級差異（屬性 vs. DOM 屬性）：
+        // - 屬性(attribute)：寫在 HTML 標籤上的原始字串
+        // - DOM 屬性(property)：JS 物件的即時狀態
+        // 例如：btn01.disabled = true 也能停用；要恢復啟用請用：
+        //   btn01.disabled = false;  或  btn01.removeAttribute('disabled');
+
+
+        /* ====================== 讀取屬性（getAttribute） ====================== */
+
+        // 取得 #btn02 節點
+        let btn02 = document.querySelector("button#btn02");
+
+        // 從「HTML 屬性」讀取 name 值；若不存在回傳 null
+        // 這裡會得到字串 "btn02"
+        let strName = btn02.getAttribute("name");
+
+        // document.write 會把字串直接寫進目前的文件流
+        // ⚠️ 若在文件載入完成後再呼叫，可能清空整個頁面並重寫！
+        // 但此例中 <script> 在 body 內，解析到此行時文件仍在載入流程，所以會把 "btn02" 直接插在此處
+        document.write(strName);
+
+
+        /* ====================== 移除屬性（removeAttribute） ====================== */
+
+        // 取得 #btn03（目前帶有 inline onclick="alert('btn03')"）
+        let btn03 = document.querySelector("button#btn03");
+
+        // 將 inline 的 onclick 屬性從 HTML 上移除
+        // 移除後，點擊 #btn03 就不會再觸發內嵌的 alert
+        btn03.removeAttribute("onclick");
+
+        // ⚠️ 注意：
+        // - removeAttribute 只會移除「HTML 標籤上的屬性」。
+        //   若你曾用 JS 綁定事件（btn03.addEventListener('click', ...')），那些事件監聽器不會受影響。
+        // - 若要改用較佳實務：避免 inline JS，改用 addEventListener 綁事件，方便維護與符合 CSP 安全策略。
+        //   例如：
+        //   btn03.addEventListener('click', () => alert('btn03'));
+    </script>
+</body>
+
+
+</html>

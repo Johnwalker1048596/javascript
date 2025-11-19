@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        //宣告say01 = function 使得say01為匿名函式
+        // 基本上與一般函式相同，只是這裡使用「函式表達式（function expression）」
+        // 把匿名函式指派給變數 say01；之後以變數名當成函式名稱來呼叫
+        // 注意：函式表達式「不會被提升（no hoisting）」到檔案頂端，必須在定義之後才能呼叫
+
+
+        let say01 = function () {
+            // 在主控台輸出字串 'Hello World!'
+            console.log('Hello World!');
+        };
+        // 呼叫變數 say01 所指向的函式 → 會印出 Hello World!
+        say01();
+
+
+        // 帶參數的函式表達式：宣告變數 say02，指向一個接收 name 參數的匿名函式
+        let say02 = function (name) {
+            // 將固定字串與參數 name 串接後輸出
+            // 例：若 name = 'Alex' → 輸出 'Hello, Alex'
+            console.log('Hello, ' + name);
+        };
+        // 呼叫 say02 並傳入引數 'Alex'
+        say02('Alex');
+
+
+        // 有回傳值的函式表達式：宣告變數 say03，指向接收 name 並回傳字串的匿名函式
+        let say03 = function (name) {
+            // 使用 return 將結果字串傳回呼叫端
+            // 沒有 return 時，函式預設回傳 undefined
+            return 'Hello, ' + name;
+        };
+        // 先呼叫 say03('Bill') 取得回傳字串，再用 console.log 輸出到主控台
+        // 預期輸出：'Hello, Bill'
+        console.log(say03('Bill'));
+
+        // ===== 補充筆記（不影響程式執行） =====
+        // 1) 函式宣告 vs 函式表達式：
+        //    function 宣告（function foo() {}）會被提升，可在宣告前呼叫；
+        //    函式表達式（let foo = function(){}）不會被提升，必須在定義後才能呼叫。
+        // 2) 以上寫法可用箭頭函式更精簡：
+        //    const say01 = () => console.log('Hello World!');
+        //    const say02 = name => console.log(`Hello, ${name}`);
+        //    const say03 = name => `Hello, ${name}`;
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>

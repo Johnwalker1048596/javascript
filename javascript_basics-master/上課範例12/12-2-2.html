@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 建立一個按鈕；點擊時（onclick）呼叫全域函式 visit() -->
+    <button onclick="visit();">前往 LINE 官方貼圖網站</button>
+
+    <script>
+        // 定義一個名為 visit 的函式，供按鈕點擊時呼叫
+        function visit() {
+            // 使用確認對話框（window.confirm），顯示提示文字
+            // 使用者按「確定」→ 回傳 true；按「取消」→ 回傳 false
+            if (confirm(`您確定要前往 Line 官方貼圖網站?`)) {
+                // 若回傳 true，透過改變 window.location.href 進行導頁（同分頁開啟）
+                // href 指向 LINE 貼圖官網（繁中介面）
+                window.location.href = 'https://store.line.me/stickershop/home/general/zh-Hant';
+            }
+            // 若按「取消」，if 條件不成立，函式直接結束，不做導頁
+        }
+
+    </script>
+</body>
+
+
+</html>

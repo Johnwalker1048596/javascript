@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- ul：無序清單容器，給定 id 方便 JS 取得 -->
+    <ul id="myList">
+        <li>Item 01</li>
+        <li>Item 02</li>
+        <li>Item 03</li>
+    </ul>
+
+    <script>
+        /**
+         * 這段 <script> 放在 <ul> 後面執行，因此 DOM 中的 ul/li 已經被建立，
+         * 下面的選取與插入都可以直接操作，不必再等 DOMContentLoaded。
+         */
+
+        // 1) 取得父節點（容器）：用 CSS 選擇器選到 id 為 myList 的 <ul>
+        //    若找不到會回傳 null；後續對 null 呼叫方法會拋錯，因此實務上可先做防呆檢查
+        let myList = document.querySelector('ul#myList');
+
+        // 2) 取得「參考節點」（reference node）：打算把新節點插在它「前面」
+        //    document.querySelectorAll('li') 會回傳「靜態」NodeList（不是 live）
+        //    [1] 代表第二個 <li>（索引從 0 開始），也就是目前的 "Item 02"
+        //    注意：這是全文件搜尋；更穩健可限定在 myList 底下（見下方替代寫法）
+        let refNode = document.querySelectorAll('li')[1];
+
+        // 3) 建立要插入的「新節點」：這裡是新的 <li>
+        //    現在它只存在於記憶體，尚未出現在畫面（還沒掛進 DOM）
+        let newNode = document.createElement('li');
+
+        // 4) 建立一個純文字節點（Text Node），內容為 'Hello World!'
+        //    與 innerHTML 不同，文字節點不會被當成 HTML 解析，較安全
+        let textNode = document.createTextNode('Hello World!');
+
+        // 5) 把文字節點放進 <li> 裡：<li>Hello World!</li>
+        //    appendChild 會把節點加到「最後一個子節點」位置
+        newNode.appendChild(textNode);
+
+        // 6) 關鍵：把 newNode 插到 refNode「之前」
+        //    語法：parent.insertBefore(newNode, referenceNode)
+        //    也就是：在 myList（父節點）底下，把 newNode 插到 refNode 前面
+        //    成果：'Hello World!' 會變成第二個項目，位於 Item 01 與 Item 02 之間
+        //    若第二個參數給 null，效果等同於 appendChild（插到最後）
+        myList.insertBefore(newNode, refNode);
+
+        /**
+         * ✅ 執行後的結構：
+         * <ul id="myList">
+         *   <li>Item 01</li>
+         *   <li>Hello World!</li>  ← 新增於這裡（在原本的第二個項目前）
+         *   <li>Item 02</li>
+         *   <li>Item 03</li>
+         * </ul>
+         */
+
+        // --- 防呆與替代寫法（僅註解示範） ---
+
+        // (A) 限定在 myList 底下找第二個 li，避免頁面上還有別的 <li> 造成誤選
+        // let refNode = myList.querySelectorAll('li')[1];
+        // // 或者（效能好、語意清楚）：
+        // let refNode = myList.children[1]; // children 為 HTMLCollection（live）
+
+        // (B) 若可能不存在第二個 li，需先檢查，否則 refNode 會是 undefined，insertBefore 會拋錯
+        // if (!refNode) {
+        //   // 沒有第二個項目就改成插到最後
+        //   myList.appendChild(newNode);
+        // } else {
+        //   myList.insertBefore(newNode, refNode);
+        // }
+
+        // (C) 現代 API：也可以先建立好 newNode，直接對 refNode 使用 .before()
+        //    refNode.before(newNode); // 等同把 newNode 插到 refNode 前
+        //    不過這是對「兄弟節點」操作，不是用父節點方法
+
+        // (D) 直接用 textContent 省略 createTextNode（兩者結果相同）
+        // let li = document.createElement('li');
+        // li.textContent = 'Hello World!';
+        // myList.insertBefore(li, refNode);
+
+        // (E) 若要插到最前面，等同於 insertBefore(newNode, myList.firstChild)：
+        // myList.prepend(newNode);
+
+        // (F) 若要插到最後面，等同於 insertBefore(newNode, null)：
+        // myList.append(newNode);
+    </script>
+</body>
+
+
+</html>

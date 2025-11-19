@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- ul 是無序清單容器；id="myList" 讓 JS 可以精準選到這個元素 -->
+    <ul id="myList">
+        <!-- 預先存在的三個清單項目（初始內容） -->
+        <li>Item 01</li>
+        <li>Item 02</li>
+        <li>Item 03</li>
+    </ul>
+
+    <script>
+        /**
+         * 這段 <script> 放在 <ul> 後面，因此當 JS 執行時，
+         * DOM 已經建立好 <ul id="myList">，不需要再等 DOMContentLoaded。
+         */
+
+        // 1) 取得容器：使用 CSS 選擇器選到「id 為 myList 的 ul 元素」
+        //    若只用 id，也可用 document.getElementById('myList')（更直觀且效能略好）
+        let myList = document.querySelector('ul#myList');
+
+        // （防呆：若沒選到元素，myList 會是 null；呼叫其方法會報錯）
+        // if (!myList) throw new Error('#myList not found');
+
+        // 2) 建立新的 <li> 元素（目前只是在記憶體中，尚未插入到畫面）
+        let newNode = document.createElement('li');
+
+        // 3) 建立文字節點（純文字；不會被當作 HTML 解析，避免 XSS）
+        let textNode = document.createTextNode("Hello world!");
+
+        // 4) 把文字節點加入到 <li> 裡；此時 <li> 的結構等同於：<li>Hello world!</li>
+        //    注意：appendChild 會把節點加到目標的「最後一個子節點」位置
+        newNode.appendChild(textNode);
+
+        // 5) 把新 <li> 掛到 <ul id="myList"> 的最後面，成為第 4 個清單項目
+        //    這一步才是把節點真正插入 DOM，瀏覽器才會重繪並顯示
+        //    （原註解寫 newList 是筆誤；正確是 newNode）
+        myList.appendChild(newNode);
+
+        /**
+         * ✅ 執行後的結構：
+         * <ul id="myList">
+         *   <li>Item 01</li>
+         *   <li>Item 02</li>
+         *   <li>Item 03</li>
+         *   <li>Hello world!</li>  ← 新增
+         * </ul>
+         */
+
+        // --- 其他等價／實務常用寫法（僅供參考，保留為註解） ---
+
+        // A) 省略 createTextNode，直接指定純文字：
+        // let li = document.createElement('li');
+        // li.textContent = 'Hello world!'; // 純文字安全
+        // myList.appendChild(li);
+
+        // B) 以字串方式插入 HTML（瀏覽器會解析字串生成節點）：
+        // myList.insertAdjacentHTML('beforeend', '<li>Hello world!</li>');
+        // ※ 不建議用 myList.innerHTML += ... （會整段重解析，效能與安全性較差）
+
+        // C) 插入到最前面：
+        // const firstLi = document.createElement('li');
+        // firstLi.textContent = 'I am first';
+        // myList.prepend(firstLi);
+
+        // D) 插入到特定位置（例如第 2 個項目前）：
+        // const li2 = document.createElement('li');
+        // li2.textContent = 'Insert Before #2';
+        // const second = myList.children[1]; // 索引從 0 起算
+        // myList.insertBefore(li2, second);
+
+        // E) 大量插入時，先用 DocumentFragment 降低重排次數：
+        // const frag = document.createDocumentFragment();
+        // for (let i = 0; i < 100; i++) {
+        //   const item = document.createElement('li');
+        //   item.textContent = 'Item ' + (i + 1);
+        //   frag.appendChild(item);
+        // }
+        // myList.appendChild(frag);
+    </script>
+</body>
+
+
+</html>

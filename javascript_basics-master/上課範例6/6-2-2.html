@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // for 迴圈的三段式語法：
+        // ① 初始區：let i = 0        → 只在進入迴圈前跑一次，宣告計數器 i，起始值為 0
+        // 做判斷的是以下條件區和遞增區，前面的是做一次就沒了
+        // ② 條件區：i < 10            → 每一圈開始前檢查；成立才會進入大括號內執行
+        // ③ 遞增區：i++               → 每一圈結束後執行，讓 i 增加 1（i = i + 1）
+        for (let i = 0; i < 10; i++) {
+
+            // 迴圈本體（每一圈都會執行）
+            // 'The value is ' + i 會把字串和目前的 i 做「字串相加」
+            // 第一次 i=0 → 印出 "The value is 0"
+            // 第二次 i=1 → 印出 "The value is 1"
+            // ...
+            // 第十次 i=9 → 印出 "The value is 9"
+            console.log('The value is ' + i);
+        }
+
+        // 迴圈停止點：當 i 遞增到 10 時，條件 i < 10 不成立，跳出迴圈
+        // 所以只會輸出從 0 到 9（共 10 次）
+        // 輸出 The value is 0 …. The value is 9
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>

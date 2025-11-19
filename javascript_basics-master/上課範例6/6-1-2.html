@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 宣告數值變數 number，初始值為 7（Number）
+        let number = 7;
+
+        // if-else if-else 連鎖判斷：從上到下「只會執行第一個為 true 的區塊」
+        if (number > 10) {
+            // 若 number 大於 10，執行這個區塊
+            console.log(1);
+        } else if (number === 7) {    //else if 如果第一個就成立了下面的else if 就不會繼續執行，所以這個程式碼可以直接輸出2
+            // 前一個條件不成立才會檢查這個
+            // 使用嚴格相等（===）：型別與值都必須相同
+            // 目前 number 是 7 → 條件 true → 執行並輸出 2
+            console.log(2);
+        } else if (number > 5) {
+            // 雖然 7 > 5 為 true，但因為「上一個分支已經命中」，
+            // 整個 if 連鎖在輸出 2 後就結束，不會進到這裡
+            console.log(3);
+        } else if (number === 6) {
+            // 同理，這裡也不會被檢查到（前面已結束）
+            console.log(4);
+        } else {
+            // 當所有上面的條件都不成立時才會執行
+            console.log('Not found');
+        }
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>
