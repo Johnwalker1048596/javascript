@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>質數輸出（動態 DOM）</title>
+  <style>
+    /* 簡單特效：逐一顯示的淡入動畫 */
+    .prime-item{opacity:0; transform: translateY(6px); transition: .25s;}
+    .prime-item.show{opacity:1; transform: translateY(0);}
+    .pill{display:inline-block; padding:2px 8px; border-radius:999px; background:#eef; color:#334; font-weight:700;}
+    .bar{margin:8px 0 12px 0; height:6px; background:#eee; border-radius:999px; overflow:hidden}
+    .bar>i{display:block; height:100%; width:0; background:#7aa2ff; transition: width .2s;}
+    ol{padding-left:1.25rem}
+    button{cursor:pointer}
+  </style>
+</head>
+<body>
+  <h2>100 之內的質數（可自訂範圍）</h2>
+
+  <!-- 控制區 -->
+  <label>起始值：
+    <input id="min" type="number" value="2" min="0">
+  </label>
+  <label>結束值：
+    <input id="max" type="number" value="100" min="2">
+  </label>
+  <label>間隔（毫秒/每顆質數）：
+    <input id="delay" type="number" value="80" min="0">
+  </label>
+  <button id="btn">開始輸出</button>
+  <button id="clear">清空</button>
+
+  <p>
+    總數：<span id="count" class="pill">0</span>
+    ，目前輸出到：<span id="progress" class="pill">–</span>
+  </p>
+  <div class="bar"><i id="bar"></i></div>
+
+  <!-- 依序插入 <li> -->
+  <ol id="list"></ol>
+
+  <script>
+    // ====== 基本工具 ======
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const list = $('#list');
+    const elCount = $('#count');
+    const elProg  = $('#progress');
+    const bar     = $('#bar');
+
+    // ====== 判斷質數（Trial Division）======
+    // 依你的講義風格：用簡單 for 迴圈與條件判斷（與 if/for 的示範一致）  :contentReference[oaicite:4]{index=4} :contentReference[oaicite:5]{index=5}
+    function isPrime(n){
+      if (n < 2) return false;
+      // 檢查因數到 sqrt(n) 即可
+      for (let d = 2; d * d <= n; d++){
+        if (n % d === 0) return false;
+      }
+      return true;
+    }
+
+    // 產生範圍內的質數清單
+    function primesInRange(min, max){
+      const arr = [];
+      for (let x = min; x <= max; x++){
+        if (isPrime(x)) arr.push(x);
+      }
+      return arr;
+    }
+
+    // 清空畫面
+    function clearList(){
+      list.innerHTML = '';
+      elCount.textContent = '0';
+      elProg.textContent  = '–';
+      bar.style.width = '0%';
+      console.clear();
+      console.log('已清空輸出。');
+    }
+
+    // 將質數依序插入 DOM（動態增減）
+    // - 每次 append 一個 <li>，加上 .show 觸發淡入
+    // - 點擊任何 <li> 可移除該元素（動態減少）
+    function renderSequential(primes, delay){
+      const total = primes.length;
+      elCount.textContent = total;
+      if (total === 0){
+        elProg.textContent = '（無質數）';
+        bar.style.width = '0%';
+        console.log('此範圍沒有質數。');
+        return;
+      }
+
+      let i = 0;
+      // 參考 while/for 的節奏與註解風格，這裡用 setInterval 模擬「逐顆輸出」  :contentReference[oaicite:6]{index=6}
+      const timer = setInterval(()=>{
+        const p = primes[i];
+        elProg.textContent = p;                 // 即時顯示目前輸出到的數字
+        const li = document.createElement('li');
+        li.className = 'prime-item';
+        li.textContent = p + '（質數）';
+        // 點擊可移除該項目（動態減少）
+        li.addEventListener('click', ()=>{
+          li.remove();
+          // 更新統計（簡單計算目前畫面上的 <li> 數量）
+          const rest = list.querySelectorAll('li').length;
+          elCount.textContent = String(rest);
+        });
+
+        list.appendChild(li);
+        // 下一幀才顯示，觸發 CSS 過渡（和你用 document.write 直接塞內容的精神相同：逐步輸出）  :contentReference[oaicite:7]{index=7}
+        requestAnimationFrame(()=> li.classList.add('show'));
+
+        // 進度條
+        const pct = Math.round(((i+1) / total) * 100);
+        bar.style.width = pct + '%';
+
+        // 主控台也輸出（你的檔案都有 console.log 範例）
+        console.log('Prime:', p);
+
+        i++;
+        if (i >= total) clearInterval(timer);
+      }, Math.max(0, delay));
+    }
+
+    // 綁定按鈕
+    $('#clear').addEventListener('click', clearList);
+
+    $('#btn').addEventListener('click', ()=>{
+      // 讀取使用者輸入
+      const min = Number($('#min').value);
+      const max = Number($('#max').value);
+      const delay = Number($('#delay').value) || 0;
+
+      // 基本驗證（沿用 if/else 判斷風格）
+      if (Number.isNaN(min) || Number.isNaN(max) || max < min){
+        alert('請輸入正確區間（min ≤ max）。');
+        return;
+      }
+
+      // 清空並重新輸出
+      clearList();
+      const primes = primesInRange(min, max);
+      renderSequential(primes, delay);
+    });
+
+    // 載入頁面時自動跑一次 2~100
+    window.addEventListener('DOMContentLoaded', ()=> $('#btn').click());
+  </script>
+</body>
+</html>

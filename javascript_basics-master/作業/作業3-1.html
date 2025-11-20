@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>TAIWAN STOCK S;G BOARD - HW3 Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Chart.js + financial K 線 plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial"></script>
+
+  <style>
+    /* ===== Steins;Gate CRT 主題 ===== */
+    :root{
+      --bg:#020814;
+      --panel:rgba(1,20,25,.94);
+      --accent:#3bffcf;
+      --text:#e0fff5;
+      --text-sub:#7ac7aa;
+      --up:#fb7185;
+      --down:#38bdf8;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% -20%, #064e3b, #020814 55%),
+        radial-gradient(circle at 90% 120%, #020617, #000 70%);
+      color:var(--text);
+      font-family:Consolas,"Courier New",monospace;
+      letter-spacing:.2px;
+      overflow:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;inset:0;pointer-events:none;
+      background:
+        repeating-linear-gradient(0deg,rgba(255,255,255,.04)0,rgba(255,255,255,.04)1px,transparent2px);
+      mix-blend-mode:soft-light;
+      opacity:.7;z-index:1;
+    }
+    .wrap{max-width:1360px;margin:0 auto;padding:14px 18px 18px;position:relative;z-index:2;height:100vh;display:flex;flex-direction:column;gap:10px;}
+    header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;}
+    .title-block h1{margin:0;font-size:24px;letter-spacing:.32em;color:var(--accent);text-shadow:0 0 12px rgba(34,197,94,.9),0 0 28px rgba(56,189,248,.3);}
+    .title-block small{display:block;margin-top:4px;font-size:11px;letter-spacing:.18em;color:var(--text-sub);}
+    .status-block{font-size:11px;color:var(--text-sub);text-align:right;}
+    .status-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid rgba(148,163,184,.8);background:rgba(3,7,18,.92);margin-bottom:5px;}
+    .dot{width:8px;height:8px;border-radius:999px;background:#f97373;box-shadow:0 0 8px rgba(248,113,113,.8);}
+    .dot.ok{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.9);animation:blink 1.2s infinite alternate;}
+    @keyframes blink{from{opacity:.6;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+    .hint-row{font-size:11px;color:var(--text-sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+    .input-wrap{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,.8);background:rgba(1,17,17,.96);font-size:12px;}
+    .input-wrap input{border:none;outline:none;background:transparent;color:var(--text);font-size:12px;min-width:90px;}
+    button{border-radius:999px;border:1px solid rgba(148,163,184,.8);background:radial-gradient(circle at top left,#052e26,#020b0c);color:var(--text);padding:5px 12px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:.12s background,.08s transform,.12s box-shadow,.12s border-color;}
+    button:hover{transform:translateY(-1px);border-color:#22c55e;box-shadow:0 0 12px rgba(34,197,94,.45);}
+    .btn-main{background:linear-gradient(90deg,#16a34a,#22c55e);border-color:rgba(34,197,94,.95);color:#022c22;font-weight:600;}
+    .btn-toggle.on{background:rgba(22,163,74,.28);border-color:rgba(34,197,94,.95);color:#bbf7d0;box-shadow:0 0 12px rgba(34,197,94,.5);}
+    .tag{font-size:11px;color:var(--text-sub);}
+    .layout{flex:1;display:grid;grid-template-columns:minmax(280px,420px) minmax(0,1fr);gap:10px;min-height:0;}
+    .panel{background:radial-gradient(circle at top left,rgba(0,255,190,.1),var(--panel));border-radius:14px;border:1px solid rgba(15,118,110,.9);box-shadow:0 16px 40px rgba(0,0,0,.95);padding:10px 11px;display:flex;flex-direction:column;min-height:0;}
+    .panel-header{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-sub);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;}
+    .badge{padding:2px 8px;border-radius:999px;border:1px solid rgba(148,163,184,.85);font-size:10px;}
+    .table-wrap{flex:1;border-radius:11px;border:1px solid rgba(17,24,39,.96);background:radial-gradient(circle at top,#020812,#00040a);overflow:auto;font-size:11px;}
+    table{width:100%;border-collapse:collapse;}
+    thead{position:sticky;top:0;z-index:1;background:#020617;}
+    th,td{padding:5px 7px;border-bottom:1px solid rgba(15,23,42,.96);white-space:nowrap;text-align:right;}
+    th:first-child,td:first-child{text-align:left;}
+    th{font-size:10px;color:var(--text-sub);letter-spacing:.08em;}
+    tbody tr{cursor:pointer;transition:.12s background,.08s transform;}
+    tbody tr:hover{background:rgba(34,197,94,.15);transform:translateY(-1px);}
+    tbody tr.active{background:rgba(34,197,94,.24);}
+    .up{color:var(--up);}
+    .down{color:var(--down);}
+    .right-grid{flex:1;display:grid;grid-template-rows:minmax(0,1.9fr) minmax(0,1.1fr);gap:8px;min-height:0;}
+    .detail-header{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;margin-bottom:6px;}
+    .detail-title{font-size:18px;letter-spacing:.16em;}
+    .detail-sub{font-size:11px;color:var(--text-sub);}
+    .price-block{text-align:right;}
+    .price-main{font-size:22px;font-weight:700;}
+    .price-change{font-size:12px;}
+    .pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+    .pill{padding:2px 6px;border-radius:999px;border:1px solid rgba(148,163,184,.7);font-size:10px;color:var(--text-sub);}
+    .pill strong{color:var(--text);margin-left:2px;}
+    .chart-box{flex:1;border-radius:11px;border:1px solid rgba(21,94,117,.9);background:#010710;padding:6px;min-height:0;}
+    .chart-container{position:relative;height:100%;}
+    canvas{width:100%!important;height:100%!important;}
+    .chart-caption{font-size:11px;color:var(--text-sub);margin-top:3px;display:flex;justify-content:space-between;gap:6px;}
+    .bottom-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr);gap:8px;min-height:0;}
+    .box{border-radius:11px;border:1px solid rgba(56,189,248,.7);background:radial-gradient(circle at top left,rgba(56,189,248,.18),#020b13);padding:7px 9px;font-size:11px;color:var(--text-sub);position:relative;overflow:hidden;}
+    .box h3{margin:0 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#e0f2fe;}
+    .screener-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px;}
+    .screener-form label{font-size:10px;color:var(--text-sub);display:flex;flex-direction:column;gap:2px;}
+    .screener-form input,.screener-form select{background:#020815;border-radius:6px;border:1px solid rgba(148,163,184,.7);color:var(--text);font-size:11px;padding:3px 4px;outline:none;}
+    .screener-actions{display:flex;gap:6px;margin-bottom:4px;}
+    #screenResult{max-height:80px;overflow:auto;border-radius:6px;border:1px solid rgba(15,23,42,.9);padding:3px 4px;background:#020617;font-size:11px;}
+    #screenResult table{width:100%;border-collapse:collapse;}
+    #screenResult td{padding:3px 4px;border-bottom:1px solid rgba(15,23,42,.9);white-space:nowrap;text-align:right;}
+    #screenResult td:first-child{text-align:left;}
+    .ai-score{font-size:24px;font-weight:700;color:#38bdf8;text-shadow:0 0 10px rgba(56,189,248,.9);}
+    .ai-badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(56,189,248,.9);color:#e0f2fe;font-size:10px;margin-top:2px;}
+    .ai-note{font-size:10px;margin-top:4px;}
+    .watchlist-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+    .chip{padding:2px 6px;border-radius:999px;border:1px solid rgba(34,197,94,.9);font-size:11px;color:#bbf7d0;display:inline-flex;align-items:center;gap:4px;background:rgba(6,78,59,.3);cursor:pointer;transition:.12s background,.08s transform;}
+    .chip:hover{background:rgba(16,185,129,.34);transform:translateY(-1px);}
+    .chip .x{font-size:11px;color:#fecaca;padding:0 2px;cursor:pointer;}
+    .chip .x:hover{color:#fee2e2;}
+    .toast{position:fixed;right:16px;bottom:16px;z-index:999;background:rgba(3,7,18,.96);border-radius:10px;border:1px solid rgba(148,163,184,.75);padding:7px 10px;font-size:11px;color:var(--text-sub);box-shadow:0 14px 30px rgba(15,23,42,.9);display:none;}
+    .toast.show{display:block;animation:toastIn .14s ease-out;}
+    @keyframes toastIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+    @media(max-width:980px){.layout{grid-template-columns:1fr;}.bottom-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-block">
+        <h1>TAIWAN STOCK S;G BOARD</h1>
+        <small>Strong Momentum · HW3 即時強勢股儀表板 · Steins;Gate CRT Theme</small>
+      </div>
+      <div class="status-block">
+        <div class="status-pill">
+          <span id="apiDot" class="dot"></span>
+          <span id="apiText">API Error</span>
+        </div>
+        <div>Last update: <span id="lastUpdate">-</span></div>
+      </div>
+    </header>
+
+    <div class="hint-row">
+      <span>✅ 使用 <code>fetch()</code> 連接自建 Flask API（/api/stocks/hot, /api/stocks/&lt;symbol&gt;, /history, /screener），搭配 Chart.js Financial 畫真日 K 線。</span>
+      <span>技術：DOM 操作 / 事件處理 / AJAX / localStorage / 視覺化 / 選股器。</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="input-wrap">
+        <span>🔍</span>
+        <input id="searchInput" type="text" placeholder="輸入股票代號，例如 2330" />
+      </div>
+      <button id="searchBtn" class="btn-main">查詢並加入自選</button>
+      <div style="flex:1"></div>
+      <button id="autoBtn" class="btn-toggle on">⏱ Auto Refresh</button>
+      <span class="tag">Interval: <span id="intervalText">10s</span></span>
+      <input id="intervalRange" type="range" min="5" max="60" step="5" value="10" />
+    </div>
+
+    <div class="layout">
+      <!-- 左側強勢股 -->
+      <section class="panel">
+        <div class="panel-header">
+          <span>STRONG STOCKS RANKING</span>
+          <span class="badge">Backend: Flask /api/stocks/hot</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>股票</th><th>名稱</th><th>價格</th><th>漲跌</th><th>漲幅%</th><th>量(股)</th><th>量比</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyStocks"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 右側：詳細 + K線 + Screener + AI/Watchlist -->
+      <section class="panel">
+        <div class="right-grid">
+          <!-- 詳細 + K 線 -->
+          <div class="chart-box">
+            <div class="detail-header">
+              <div>
+                <div id="detailTitle" class="detail-title">尚未選擇股票</div>
+                <div id="detailSub" class="detail-sub">左側點選強勢股，或上方輸入代號查詢，即可顯示真實日 K 線。</div>
+              </div>
+              <div class="price-block">
+                <div id="detailPrice" class="price-main">-</div>
+                <div id="detailChange" class="price-change">-</div>
+              </div>
+            </div>
+            <div class="pill-row">
+              <div class="pill">成交量<strong id="pillVolume">-</strong></div>
+              <div class="pill">5 日均量<strong id="pillAvgVol">-</strong></div>
+              <div class="pill">量比<strong id="pillVolRatio">-</strong></div>
+              <div class="pill">連漲日數<strong id="pillUpDays">-</strong></div>
+              <div class="pill">連跌日數<strong id="pillDownDays">-</strong></div>
+            </div>
+            <div class="chart-container">
+              <canvas id="lineChart"></canvas>
+            </div>
+            <div class="chart-caption">
+              <span>日 K 由 FinMind TaiwanStockPrice 取得，僅供教學示意。</span>
+              <span id="selectedHint">Selected: -</span>
+            </div>
+          </div>
+
+          <!-- 下區：Screener + AI + Watchlist -->
+          <div class="bottom-grid">
+            <!-- Screener -->
+            <div class="box">
+              <h3>SCREENER / 條件選股（後端）</h3>
+              <div class="screener-form">
+                <label>漲幅 ≥ (%)
+                  <input id="fltChange" type="number" placeholder="例如 3" />
+                </label>
+                <label>量比 ≥
+                  <input id="fltVolRatio" type="number" step="0.1" placeholder="例如 2" />
+                </label>
+                <label>成交量 ≥ (萬股)
+                  <input id="fltVolume" type="number" placeholder="例如 500" />
+                </label>
+                <label>價格下限
+                  <input id="fltPriceMin" type="number" />
+                </label>
+                <label>價格上限
+                  <input id="fltPriceMax" type="number" />
+                </label>
+                <label>連漲 ≥ (日)
+                  <input id="fltUpDays" type="number" />
+                </label>
+                <label>連跌 ≥ (日)
+                  <input id="fltDownDays" type="number" />
+                </label>
+                <label>排序依據
+                  <select id="sortBy">
+                    <option value="changePercent">漲幅%</option>
+                    <option value="volRatio">量比</option>
+                    <option value="volume">成交量</option>
+                    <option value="price">價格</option>
+                    <option value="upDays">連漲日數</option>
+                  </select>
+                </label>
+              </div>
+              <div class="screener-actions">
+                <button id="runScreen" class="btn-main">套用條件</button>
+                <button id="resetScreen">清除條件</button>
+              </div>
+              <div style="font-size:10px;color:var(--text-sub);margin-bottom:3px;">
+                會呼叫後端 <code>/api/stocks/screener</code>，在 Flask 端依條件過濾及排序，再回傳結果。
+              </div>
+              <div id="screenResult">
+                <span style="font-size:10px;color:var(--text-sub);">請輸入條件後點「套用條件」。</span>
+              </div>
+            </div>
+
+            <!-- AI + Watchlist -->
+            <div class="box">
+              <h3>AI MOMENTUM & WATCHLIST</h3>
+              <div style="display:flex;gap:12px;align-items:flex-start;">
+                <div>
+                  <div id="aiScore" class="ai-score">--</div>
+                  <div id="aiLevel" class="ai-badge">等待選股</div>
+                  <div class="ai-note">
+                    分數綜合漲幅 / 成交量 / 量比 / 連漲天數計算 0–100 分，僅為教學示意，不構成投資建議。
+                  </div>
+                </div>
+                <ul id="aiList" style="margin:0;padding-left:14px;font-size:10px;">
+                  <li>尚未選擇股票。</li>
+                </ul>
+              </div>
+              <div style="margin-top:6px;font-size:10px;">自選股（localStorage）：</div>
+              <div id="watchItems" class="watchlist-items"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ===== 基本狀態與工具 =====
+    const API_BASE = "http://127.0.0.1:5000"; // Flask 後端
+    const state = {
+      stocks: [],
+      selected: null,
+      auto: true,
+      intervalSec: 10,
+      timerId: null,
+      watchlist: new Set()
+    };
+
+    const $  = (s,r=document)=>r.querySelector(s);
+    const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+
+    const apiDot      = $("#apiDot");
+    const apiText     = $("#apiText");
+    const lastUpdate  = $("#lastUpdate");
+    const tbodyStocks = $("#tbodyStocks");
+    const selectedHint= $("#selectedHint");
+    const toastEl     = $("#toast");
+
+    const detailTitle = $("#detailTitle");
+    const detailSub   = $("#detailSub");
+    const detailPrice = $("#detailPrice");
+    const detailChange= $("#detailChange");
+    const pillVolume  = $("#pillVolume");
+    const pillAvgVol  = $("#pillAvgVol");
+    const pillVolRatio= $("#pillVolRatio");
+    const pillUpDays  = $("#pillUpDays");
+    const pillDownDays= $("#pillDownDays");
+
+    const aiScoreEl = $("#aiScore");
+    const aiLevelEl = $("#aiLevel");
+    const aiListEl  = $("#aiList");
+    const watchItems= $("#watchItems");
+
+    const autoBtn       = $("#autoBtn");
+    const intervalRange = $("#intervalRange");
+    const intervalText  = $("#intervalText");
+    const searchInput   = $("#searchInput");
+    const searchBtn     = $("#searchBtn");
+
+    const fltChange   = $("#fltChange");
+    const fltVolRatio = $("#fltVolRatio");
+    const fltVolume   = $("#fltVolume");
+    const fltPriceMin = $("#fltPriceMin");
+    const fltPriceMax = $("#fltPriceMax");
+    const fltUpDays   = $("#fltUpDays");
+    const fltDownDays = $("#fltDownDays");
+    const sortBy      = $("#sortBy");
+    const runScreenBtn= $("#runScreen");
+    const resetScreenBtn=$("#resetScreen");
+    const screenResult = $("#screenResult");
+
+    // ===== K 線圖初始化 =====
+    const lineCtx = $("#lineChart").getContext("2d");
+    let lineChart = new Chart(lineCtx,{
+      type:"candlestick",
+      data:{datasets:[{
+        label:"Daily K",
+        data:[],
+        borderColor:"#3bffcf",
+        color:{
+          up:"#22c55e",
+          down:"#fb7185",
+          unchanged:"#64748b"
+        }
+      }]},
+      options:{
+        maintainAspectRatio:false,
+        responsive:true,
+        scales:{
+          x:{ticks:{color:"#7ac7aa"},grid:{color:"rgba(31,41,55,.6)"}},
+          y:{ticks:{color:"#7ac7aa"},grid:{color:"rgba(31,41,55,.55)"}}
+        },
+        plugins:{legend:{display:false}}
+      }
+    });
+
+    function showToast(msg){
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(()=>toastEl.classList.remove("show"),2200);
+    }
+    function fmt(n){return n.toLocaleString("en-US");}
+
+    // ===== 自選股 localStorage =====
+    function loadWatchlist(){
+      try{
+        const raw = localStorage.getItem("sg_watchlist");
+        if(raw) JSON.parse(raw).forEach(s=>state.watchlist.add(s));
+      }catch(e){}
+      renderWatchlist();
+    }
+    function saveWatchlist(){
+      localStorage.setItem("sg_watchlist",JSON.stringify(Array.from(state.watchlist)));
+    }
+    function renderWatchlist(){
+      watchItems.innerHTML = "";
+      if(!state.watchlist.size){
+        watchItems.textContent = "尚未加入任何自選股。";
+        return;
+      }
+      state.watchlist.forEach(sym=>{
+        const chip = document.createElement("div");
+        chip.className="chip";
+        chip.innerHTML = `<span class="sym">${sym}</span><span class="x">✕</span>`;
+        chip.querySelector(".sym").addEventListener("click",e=>{
+          e.stopPropagation(); selectSymbol(sym,true);
+        });
+        chip.querySelector(".x").addEventListener("click",e=>{
+          e.stopPropagation(); state.watchlist.delete(sym); saveWatchlist(); renderWatchlist(); showToast(`已從自選股移除：${sym}`);
+        });
+        watchItems.appendChild(chip);
+      });
+    }
+
+    // ===== 從後端抓強勢股 =====
+    async function fetchHot(){
+      try{
+        const res = await fetch(`${API_BASE}/api/stocks/hot`);
+        if(!res.ok) throw new Error("HTTP "+res.status);
+        const data = await res.json();
+        state.stocks = data;
+        renderTable();
+        apiDot.classList.add("ok");
+        apiText.textContent="API Connected";
+        lastUpdate.textContent=new Date().toLocaleTimeString();
+        if(state.selected) await refreshSelected();
+      }catch(err){
+        console.error(err);
+        apiDot.classList.remove("ok");
+        apiText.textContent="API Error";
+        showToast("讀取即時資料失敗，請確認 Flask API 是否啟動。");
+      }
+    }
+
+    function renderTable(){
+      tbodyStocks.innerHTML="";
+      state.stocks.forEach(s=>{
+        const tr=document.createElement("tr");
+        tr.dataset.symbol=s.symbol;
+        const chg=s.change,pct=s.changePercent;
+        const cls=chg>0?"up":chg<0?"down":"";
+        const sign=chg>0?"+":chg<0?"":"";
+        tr.innerHTML=`
+          <td>${s.symbol}</td>
+          <td>${s.name}</td>
+          <td>${s.price.toFixed(2)}</td>
+          <td class="${cls}">${sign}${s.change.toFixed(2)}</td>
+          <td class="${cls}">${sign}${pct.toFixed(2)}%</td>
+          <td>${fmt(s.volume)}</td>
+          <td>${(s.volRatio||0).toFixed(2)}x</td>`;
+        tr.addEventListener("click",()=>selectSymbol(s.symbol,false));
+        if(s.symbol===state.selected) tr.classList.add("active");
+        tbodyStocks.appendChild(tr);
+      });
+    }
+
+    // ===== 選擇一檔股票：呼叫 /api/stocks/<sym> + /history =====
+    async function selectSymbol(symbol,fromWatch){
+      state.selected=symbol;
+      selectedHint.textContent="Selected: "+symbol;
+      $$("#tbodyStocks tr").forEach(tr=>{
+        tr.classList.toggle("active",tr.dataset.symbol===symbol);
+      });
+      await refreshSelected();
+      if(fromWatch) showToast(`已切換到自選股 ${symbol}`);
+    }
+
+    async function refreshSelected(){
+      if(!state.selected) return;
+      const sym=state.selected;
+      let info,hist;
+      try{
+        const [resInfo,resHist]=await Promise.all([
+          fetch(`${API_BASE}/api/stocks/${sym}`),
+          fetch(`${API_BASE}/api/stocks/${sym}/history?days=90`)
+        ]);
+        if(!resInfo.ok||!resHist.ok) throw new Error("HTTP");
+        info=await resInfo.json();
+        hist=await resHist.json();
+      }catch(e){
+        console.error(e); showToast("取得個股詳細或日 K 失敗。"); return;
+      }
+      updateDetail(info);
+      updateAi(info);
+      updateLineChart(hist);
+    }
+
+    function updateDetail(s){
+      detailTitle.textContent=`${s.symbol} ${s.name}`;
+      detailSub.textContent="即時報價由 Flask API 取得，日 K 由 FinMind 匯入。";
+      detailPrice.textContent=s.price.toFixed(2);
+      const chg=s.change,pct=s.changePercent;
+      const cls=chg>0?"up":chg<0?"down":""; const sign=chg>0?"+":chg<0?"":"";
+      detailChange.className="price-change "+cls;
+      detailChange.textContent=`${sign}${chg.toFixed(2)} (${sign}${pct.toFixed(2)}%)`;
+      pillVolume.textContent=fmt(s.volume);
+      pillAvgVol.textContent=fmt(s.avgVolume5||0);
+      pillVolRatio.textContent=`${(s.volRatio||0).toFixed(2)}x`;
+      pillUpDays.textContent=s.upDays??0;
+      pillDownDays.textContent=s.downDays??0;
+    }
+
+    function updateLineChart(hist){
+      if(!Array.isArray(hist)||!hist.length){
+        lineChart.data.datasets[0].data=[];
+      }else{
+        lineChart.data.datasets[0].data=hist.map(d=>({
+          x:d.time,
+          o:d.open,
+          h:d.high,
+          l:d.low,
+          c:d.close
+        }));
+      }
+      lineChart.update();
+    }
+
+    // ===== AI 動能分數 =====
+    function updateAi(s){
+      if(!state.stocks.length) return;
+      const absChg=Math.abs(s.changePercent||0);
+      const vol=s.volume||0;
+      const vr=s.volRatio||0;
+      const upDays=s.upDays||0;
+      const maxVol=Math.max(...state.stocks.map(x=>x.volume||1),1);
+      const scoreMomentum=Math.min(100,absChg*6);
+      const scoreVol=Math.min(100,(vol/maxVol)*100);
+      const scoreVR=Math.min(100,vr*22);
+      const scoreTrend=Math.min(100,upDays*15);
+      const score=Math.round(scoreMomentum*.35+scoreVol*.25+scoreVR*.2+scoreTrend*.2);
+      aiScoreEl.textContent=score;
+      const comments=[];
+      if(score>=80){
+        aiLevelEl.textContent="高動能區";
+        aiLevelEl.style.background="rgba(22,163,74,.3)";
+        aiLevelEl.style.borderColor="rgba(34,197,94,.9)";
+        comments.push("動能極強，短線波動與風險需特別注意。");
+      }else if(score>=60){
+        aiLevelEl.textContent="中等動能";
+        aiLevelEl.style.background="rgba(234,179,8,.25)";
+        aiLevelEl.style.borderColor="rgba(250,204,21,.9)";
+        comments.push("動能尚可，可搭配基本面與籌碼再進一步評估。");
+      }else{
+        aiLevelEl.textContent="低動能 / 盤整";
+        aiLevelEl.style.background="rgba(148,163,184,.25)";
+        aiLevelEl.style.borderColor="rgba(148,163,184,.9)";
+        comments.push("整體動能偏弱，可能處於盤整或修正階段。");
+      }
+      comments.push(`當日漲幅約 ${s.changePercent.toFixed(2)}%，量比約 ${(vr||0).toFixed(2)}x。`);
+      comments.push(`估算連漲日數：${upDays} 日。`);
+      comments.push("此分數僅為教學 demo，實務上仍需搭配更多因子。");
+      aiListEl.innerHTML="";
+      comments.forEach(t=>{
+        const li=document.createElement("li");
+        li.textContent=t;
+        aiListEl.appendChild(li);
+      });
+    }
+
+    // ===== Screener：呼叫 /api/stocks/screener =====
+    async function runScreener(){
+      const params=new URLSearchParams();
+      if(fltChange.value)   params.set("min_change",fltChange.value);
+      if(fltVolRatio.value) params.set("min_volratio",fltVolRatio.value);
+      if(fltVolume.value)   params.set("min_volume",Number(fltVolume.value)*10000);
+      if(fltPriceMin.value) params.set("price_min",fltPriceMin.value);
+      if(fltPriceMax.value) params.set("price_max",fltPriceMax.value);
+      if(fltUpDays.value)   params.set("min_up_days",fltUpDays.value);
+      if(fltDownDays.value) params.set("min_down_days",fltDownDays.value);
+      params.set("sort",sortBy.value);
+
+      try{
+        const res=await fetch(`${API_BASE}/api/stocks/screener?`+params.toString());
+        if(!res.ok) throw new Error("HTTP "+res.status);
+        const list=await res.json();
+        if(!list.length){
+          screenResult.textContent="目前沒有符合條件的股票。";
+          return;
+        }
+        const tbl=document.createElement("table");
+        list.forEach(s=>{
+          const tr=document.createElement("tr");
+          const cls=s.change>0?"up":s.change<0?"down":""; const sign=s.change>0?"+":s.change<0?"":"";
+          tr.innerHTML=`
+            <td>${s.symbol}</td>
+            <td class="${cls}">${sign}${s.changePercent.toFixed(2)}%</td>
+            <td>${(s.volRatio||0).toFixed(2)}x</td>
+            <td>${fmt(s.volume)}</td>
+            <td>${s.upDays||0}↑</td>`;
+          tr.addEventListener("click",()=>{
+            state.watchlist.add(s.symbol); saveWatchlist(); renderWatchlist();
+            selectSymbol(s.symbol,false);
+            showToast(`已選取並加入自選：${s.symbol}`);
+          });
+          tbl.appendChild(tr);
+        });
+        screenResult.innerHTML="";
+        screenResult.appendChild(tbl);
+      }catch(e){
+        console.error(e);
+        screenResult.textContent="呼叫選股 API 失敗。";
+      }
+    }
+
+    function resetScreener(){
+      fltChange.value="";fltVolRatio.value="";fltVolume.value="";
+      fltPriceMin.value="";fltPriceMax.value="";fltUpDays.value="";fltDownDays.value="";
+      screenResult.innerHTML='<span style="font-size:10px;color:#7ac7aa;">已清除條件，請重新輸入。</span>';
+    }
+
+    // ===== 自動更新設定 =====
+    function applyInterval(){
+      intervalText.textContent=state.intervalSec+"s";
+      if(state.timerId) clearInterval(state.timerId);
+      if(!state.auto) return;
+      state.timerId=setInterval(fetchHot,state.intervalSec*1000);
+    }
+
+    autoBtn.addEventListener("click",()=>{
+      state.auto=!state.auto;
+      autoBtn.classList.toggle("on",state.auto);
+      if(state.auto){showToast("已開啟自動更新。");fetchHot();applyInterval();}
+      else{showToast("已關閉自動更新。");if(state.timerId) clearInterval(state.timerId);}
+    });
+    intervalRange.addEventListener("input",()=>{
+      state.intervalSec=Number(intervalRange.value);applyInterval();
+    });
+
+    // ===== 手動查詢 & 加入自選股 =====
+    searchBtn.addEventListener("click",async()=>{
+      const sym=searchInput.value.trim();
+      if(!sym){showToast("請先輸入股票代號。");return;}
+      try{
+        const res=await fetch(`${API_BASE}/api/stocks/${sym}`);
+        if(!res.ok) throw new Error("HTTP "+res.status);
+        const data=await res.json();
+        state.watchlist.add(data.symbol);saveWatchlist();renderWatchlist();
+        selectSymbol(data.symbol,true);
+        showToast(`已加入自選股：${data.symbol}`);
+      }catch(e){
+        console.error(e);showToast("查詢失敗，請確認代號或 API 狀態。");
+      }
+    });
+    searchInput.addEventListener("keydown",e=>{
+      if(e.key==="Enter") searchBtn.click();
+    });
+
+    runScreenBtn.addEventListener("click",runScreener);
+    resetScreenBtn.addEventListener("click",resetScreener);
+
+    // ===== 初始化 =====
+    function init(){
+      loadWatchlist();
+      fetchHot();
+      applyInterval();
+    }
+    window.addEventListener("DOMContentLoaded",init);
+  </script>
+</body>
+</html>

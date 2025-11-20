@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>YouBike Colored Icons · Leaflet + AJAX</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <style>
+    body{font-family: ui-sans-serif, system-ui, "Noto Sans TC", Arial; margin:0; padding:16px}
+    #map{height: 520px; border:1px solid #ddd; border-radius:12px}
+    .toolbar{display:flex; gap:8px; align-items:center; margin:12px 0}
+    .pill{display:inline-block; padding:4px 10px; border-radius:999px; background:#f1f5f9}
+
+    /* simple DivIcon badges */
+    .bike{
+      --bg:#cbd5e1; width:30px; height:30px; border-radius:50%;
+      display:grid; place-items:center; font-weight:900; font-size:12px;
+      color:#111827; border:2px solid #111827;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--bg));
+      box-shadow:0 2px 8px rgba(0,0,0,.25);
+    }
+    .g{--bg:#86efac}
+    .y{--bg:#fde68a}
+    .r{--bg:#fca5a5; animation:pulse 1.2s infinite}
+    @keyframes pulse{
+      0%{ box-shadow:0 0 0 0 rgba(239,68,68,.35) }
+      70%{ box-shadow:0 0 0 10px rgba(239,68,68,0) }
+      100%{ box-shadow:0 0 0 0 rgba(239,68,68,0) }
+    }
+  </style>
+</head>
+<body>
+  <h2>YouBike Map (Colored Icons)</h2>
+  <div class="toolbar">
+    <button id="btn">Refresh now</button>
+    <span class="pill">Auto refresh: <b>60s</b></span>
+    <span class="pill">Last update: <b id="t">—</b></span>
+  </div>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([25.037, 121.565], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      attribution:'&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let group = L.layerGroup().addTo(map);
+
+    // icon color by ratio
+    function cls(sbi, tot){
+      if(!tot) return 'g';
+      const r = sbi / tot;
+      if(r >= 0.6) return 'g';
+      if(r >= 0.3) return 'y';
+      return 'r';
+    }
+    function bikeIcon(sbi, tot){
+      return L.divIcon({
+        className: 'bike '+cls(sbi, tot),
+        html: String(sbi),
+        iconSize: [30,30],
+        iconAnchor: [15,15],
+        popupAnchor: [0,-12],
+      });
+    }
+
+    async function draw(){
+      try{
+        const res = await fetch('http://127.0.0.1:5000/youbike');
+        const data = await res.json();
+        group.clearLayers();
+
+        const bounds = [];
+        for(const o of data){
+          const lat = Number(o.lat), lng = Number(o.lng);
+          if (Number.isNaN(lat) || Number.isNaN(lng)) continue;
+
+          const sbi = Number(o.sbi)||0, tot = Number(o.tot)||0;
+
+          L.marker([lat,lng], {icon: bikeIcon(sbi, tot)})
+            .bindPopup(`
+              <b>${o.sna || ''}</b><br/>
+              ${o.sarea || ''} · ${o.ar || ''}<br/>
+              Available: <b>${sbi}</b> / Total: <b>${tot}</b><br/>
+              Empty docks: ${o.bemp ?? 0}<br/>
+              Updated: ${o.mday || o.updateTime || ''}
+            `)
+            .addTo(group);
+
+          bounds.push([lat,lng]);
+        }
+        if(bounds.length) map.fitBounds(bounds, {padding:[20,20]});
+        document.getElementById('t').textContent = new Date().toLocaleString();
+      }catch(e){
+        console.error(e);
+        alert('Fetch failed. Make sure Flask API is running at 127.0.0.1:5000/youbike');
+      }
+    }
+
+    document.getElementById('btn').addEventListener('click', draw);
+    setInterval(draw, 60000);
+    window.addEventListener('DOMContentLoaded', draw);
+  </script>
+</body>
+</html>

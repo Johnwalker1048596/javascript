@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+
+        // ===== PROBLEM: shared reference (your original pattern) =====
+        let arr1d = [];
+
+        for (let i = 1; i <= 9; i++) arr1d.push(i);  // [1..9]
+
+
+        let arr2d = [];
+
+        for (let j = 1; j <= 9; j++) {
+
+            arr2d.push(arr1d); // push the SAME array reference 9 times
+        }
+
+        // Change one cell
+        arr2d[0][0] = 999;
+
+        // Proof: everything points to the same inner array
+        console.log('PROBLEM — shared reference:');
+        console.log('arr1d[0]           =>', arr1d[0]);     // 999
+        console.log('arr2d[3][0]        =>', arr2d[3][0]);  // 999 (changed too!)
+        console.log('arr2d[0] === arr2d[3] ?', arr2d[0] === arr2d[3]); // true
+    </script>
+
+
+</head>
+
+<body>
+
+</body>
+
+</html>

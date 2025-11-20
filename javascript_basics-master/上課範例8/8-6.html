@@ -16,7 +16,7 @@
         //   < 0 ：a 應排在 b 前面
         //   = 0 ：a、b 相對順序不變（視實作而定）
         //   > 0 ：a 應排在 b 後面
-        arr.sort(function (a, b) {
+        arr.sort(function (b, a) {
             // 以數值大小做「升冪排序」
             // a - b 為負 → a 比 b 小 → a 在前
             // a - b 為零 → 視為相等
